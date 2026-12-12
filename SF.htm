@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烛火往事</title>
+<style>
+  :root {
+    --bg-0: #07080a;
+    --bg-1: #0b0d11;
+    --bg-2: #10131a;
+    --bg-3: #151922;
+    --ink: #d4d0c8;
+    --ink-hi: #f0ece2;
+    --ink-dim: #8a8f9c;
+    --ink-faint: #4a4f5c;
+    --rust: #8f3a28;
+    --rust-hi: #c25a3c;
+    --rust-glow: rgba(194,90,60,0.35);
+    --amber: #c9a35a;
+    --amber-dim: rgba(201,163,90,0.55);
+    --cold: #6a8ea0;
+    --cold-dim: rgba(106,142,160,0.5);
+    --line: #232833;
+    --line-hi: #333a48;
+    --ok: #7fa88a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 1400px 800px at 50% -300px, rgba(143,58,40,0.18), transparent 65%),
+      radial-gradient(ellipse 1000px 600px at 85% 30%, rgba(106,142,160,0.07), transparent 65%),
+      radial-gradient(ellipse 800px 500px at 10% 80%, rgba(143,58,40,0.05), transparent 65%),
+      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 40%, var(--bg-0) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", "STSong", serif;
+    line-height: 1.95;
+    letter-spacing: 0.025em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.13) 0px,
+        rgba(0,0,0,0.13) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background:
+      radial-gradient(ellipse 120% 90% at center, transparent 40%, rgba(0,0,0,0.62) 100%);
+    animation: vignette-breathe 14s ease-in-out infinite;
+  }
+
+  @keyframes vignette-breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.88; }
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--rust), var(--rust-hi), var(--amber));
+    box-shadow: 0 0 12px var(--rust-glow);
+    z-index: 10000;
+    transition: width 0.1s linear;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 30px 160px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding: 80px 0;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60vh;
+    background: linear-gradient(180deg, transparent, var(--rust), transparent);
+    opacity: 0.6;
+  }
+
+  .cover .kicker {
+    font-family: "Courier New", "SFMono-Regular", monospace;
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    color: var(--rust-hi);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.95;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cover .kicker::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--rust);
+    box-shadow: 0 0 8px var(--rust-glow);
+  }
+
+  .cover h1 {
+    font-size: clamp(52px, 10vw, 104px);
+    line-height: 1.02;
+    margin: 0 0 36px;
+    font-weight: 600;
+    color: var(--ink-hi);
+    letter-spacing: 0.1em;
+    text-shadow:
+      0 0 40px rgba(194,90,60,0.22),
+      0 0 4px rgba(240,236,226,0.45),
+      0 2px 0 rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  .cover h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -14px;
+    width: 72px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rust-hi), transparent);
+    box-shadow: 0 0 10px var(--rust-glow);
+  }
+
+  .cover .sub {
+    font-size: 15.5px;
+    color: var(--ink-dim);
+    max-width: 600px;
+    line-height: 2.1;
+    border-left: 2px solid var(--rust);
+    padding-left: 22px;
+    margin-top: 24px;
+    position: relative;
+  }
+
+  .cover .sub::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: 30%;
+    background: var(--rust-hi);
+    box-shadow: 0 0 10px var(--rust-glow);
+  }
+
+  .cover .meta {
+    margin-top: 56px;
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+  }
+
+  .cover .meta div { display: flex; flex-direction: column; gap: 6px; }
+  .cover .meta span { color: var(--ink-dim); font-size: 12px; letter-spacing: 0.1em; }
+
+  .toc {
+    margin: 0 0 100px;
+    padding: 36px 40px;
+    background:
+      linear-gradient(160deg, rgba(21,25,34,0.9), rgba(11,13,17,0.7));
+    border: 1px solid var(--line);
+    position: relative;
+    backdrop-filter: blur(2px);
+  }
+
+  .toc::before {
+    content: "目 录 / CONTENTS";
+    position: absolute;
+    top: -10px;
+    left: 32px;
+    background: var(--bg-0);
+    padding: 0 12px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    color: var(--amber);
+  }
+
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    padding: 9px 0;
+    border-bottom: 1px dashed rgba(35,40,51,0.7);
+    font-size: 14.5px;
+    break-inside: avoid;
+  }
+
+  .toc li a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    transition: color 0.25s;
+  }
+
+  .toc li a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: var(--rust-hi);
+    letter-spacing: 0.1em;
+    min-width: 24px;
+  }
+
+  .toc li a:hover { color: var(--ink-hi); }
+
+  section {
+    margin: 0 0 100px;
+    position: relative;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .sec-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 80px;
+    height: 1px;
+    background: var(--rust-hi);
+    box-shadow: 0 0 10px var(--rust-glow);
+  }
+
+  .sec-head .num {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    color: var(--rust-hi);
+    letter-spacing: 0.28em;
+    white-space: nowrap;
+    text-shadow: 0 0 12px var(--rust-glow);
+  }
+
+  h2 {
+    font-size: clamp(26px, 4.4vw, 38px);
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink-hi);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 24px rgba(194,90,60,0.12);
+  }
+
+  h3 {
+    font-size: clamp(19px, 2.7vw, 23px);
+    margin: 56px 0 22px;
+    font-weight: 600;
+    color: #d8d2c7;
+    letter-spacing: 0.05em;
+    position: relative;
+    padding-left: 20px;
+  }
+
+  h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 8px;
+    height: 8px;
+    background: var(--rust);
+    transform: rotate(45deg);
+    box-shadow: 0 0 14px var(--rust-glow);
+  }
+
+  h4 {
+    font-size: 16px;
+    margin: 34px 0 14px;
+    color: var(--cold);
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h4::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cold-dim), transparent);
+  }
+
+  p {
+    margin: 0 0 22px;
+    font-size: 16.5px;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+
+  .lead {
+    font-size: 18.5px;
+    color: #ddd7cb;
+    line-height: 2.05;
+  }
+
+  .lead::first-letter {
+    font-size: 2.4em;
+    float: left;
+    line-height: 0.95;
+    padding: 0.06em 0.12em 0 0;
+    color: var(--rust-hi);
+    text-shadow: 0 0 20px var(--rust-glow);
+  }
+
+  strong {
+    color: var(--ink-hi);
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(240,236,226,0.12);
+  }
+
+  em {
+    color: var(--amber);
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
+
+  .dim { color: var(--ink-dim); }
+
+  blockquote {
+    margin: 30px 0;
+    padding: 22px 26px 22px 30px;
+    border-left: 3px solid var(--rust);
+    background:
+      linear-gradient(90deg, rgba(143,58,40,0.13), rgba(143,58,40,0.03) 60%, transparent);
+    color: #d6d0c5;
+    font-size: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  blockquote::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--rust-hi), var(--rust), transparent);
+    box-shadow: 0 0 12px var(--rust-glow);
+  }
+
+  blockquote::after {
+    content: "\201C";
+    position: absolute;
+    right: 14px;
+    top: -18px;
+    font-size: 80px;
+    font-family: Georgia, serif;
+    color: var(--rust);
+    opacity: 0.16;
+    line-height: 1;
+  }
+
+  blockquote p:last-child { margin-bottom: 0; }
+
+  .voice {
+    font-family: "Courier New", "SFMono-Regular", monospace;
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: var(--cold);
+    letter-spacing: 0.04em;
+    border-left: 2px solid var(--cold);
+    padding: 16px 22px;
+    margin: 28px 0;
+    background:
+      linear-gradient(90deg, rgba(106,142,160,0.09), rgba(106,142,160,0.02) 70%, transparent);
+    position: relative;
+    text-shadow: 0 0 14px rgba(106,142,160,0.25);
+  }
+
+  .voice::before {
+    content: "◉ 信号 // ";
+    color: var(--ink-faint);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .terminal {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #9aa894;
+    background:
+      radial-gradient(ellipse at top, rgba(127,168,138,0.06), transparent 70%),
+      #0a0c09;
+    border: 1px solid #1f241c;
+    padding: 20px 26px;
+    margin: 28px 0;
+    letter-spacing: 0.03em;
+    box-shadow:
+      inset 0 0 60px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(127,168,138,0.04);
+    position: relative;
+  }
+
+  .terminal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ok), transparent);
+    opacity: 0.3;
+  }
+
+  .terminal .k { color: var(--amber); }
+  .terminal .v { color: var(--ink); }
+  .terminal .r { color: var(--rust-hi); }
+  .terminal .g { color: var(--ok); }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 72px 0;
+    color: var(--ink-faint);
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.42em;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-hi), transparent);
+  }
+
+  .chapter-card {
+    margin: 44px 0;
+    padding: 32px 34px;
+    background:
+      linear-gradient(150deg, rgba(21,25,34,0.85), rgba(11,13,17,0.55));
+    border: 1px solid var(--line);
+    position: relative;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+
+  .chapter-card:hover {
+    border-color: var(--line-hi);
+    box-shadow: 0 0 40px rgba(143,58,40,0.12);
+  }
+
+  .chapter-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 40%;
+    background: linear-gradient(180deg, var(--rust-hi), transparent);
+    box-shadow: 0 0 14px var(--rust-glow);
+  }
+
+  .chapter-card h3 {
+    margin-top: 0;
+  }
+
+  .chapter-card .code {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .chapter-card .goal {
+    font-size: 15px;
+    color: var(--cold);
+    margin-bottom: 18px;
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
+
+  .new-frag {
+    position: relative;
+    margin: 60px 0 0;
+    padding: 40px 34px 14px;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(201,163,90,0.05), transparent 55%),
+      var(--bg-2);
+    box-shadow: inset 0 1px 0 rgba(201,163,90,0.08);
+  }
+
+  .new-frag::before {
+    content: "新增叙事 / FRAGMENT";
+    position: absolute;
+    top: -11px;
+    left: 30px;
+    background: var(--bg-0);
+    padding: 0 12px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+  }
+
+  .new-frag h3 { margin-top: 10px; }
+  .new-frag h3::before { background: var(--amber); box-shadow: 0 0 14px rgba(201,163,90,0.5); }
+
+  ul.plain {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+
+  ul.plain li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    text-align: justify;
+  }
+
+  ul.plain li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--rust);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(143,58,40,0.4);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin: 36px 0;
+  }
+
+  .stats div {
+    background: var(--bg-2);
+    padding: 22px 20px;
+    text-align: center;
+  }
+
+  .stats .n {
+    font-family: "Courier New", monospace;
+    font-size: 28px;
+    color: var(--rust-hi);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 20px var(--rust-glow);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .stats .l {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.22em;
+    margin-top: 8px;
+    display: block;
+  }
+
+  .timeline {
+    margin: 40px 0;
+    padding-left: 26px;
+    border-left: 1px solid var(--line-hi);
+    position: relative;
+  }
+
+  .timeline .item {
+    position: relative;
+    padding: 0 0 30px 22px;
+  }
+
+  .timeline .item::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background: var(--bg-0);
+    border: 1px solid var(--rust-hi);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--rust-glow);
+  }
+
+  .timeline .t {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--rust-hi);
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .timeline .d {
+    font-size: 15px;
+    color: var(--ink-dim);
+    text-align: justify;
+  }
+
+  .tagline {
+    text-align: center;
+    font-size: clamp(22px, 3.6vw, 30px);
+    color: var(--ink-hi);
+    letter-spacing: 0.18em;
+    line-height: 2.3;
+    margin: 90px 0 40px;
+    text-shadow:
+      0 0 30px rgba(194,90,60,0.25),
+      0 0 6px rgba(240,236,226,0.3);
+  }
+
+  .end {
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--ink-faint);
+    margin-top: 50px;
+  }
+
+  .end::before {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, var(--rust), transparent);
+    margin: 0 auto 30px;
+    box-shadow: 0 0 10px var(--rust-glow);
+  }
+
+  ::selection {
+    background: rgba(143,58,40,0.45);
+    color: var(--ink-hi);
+  }
+
+  @media (max-width: 700px) {
+    .wrap { padding: 0 20px 120px; }
+    p { font-size: 15.5px; }
+    .toc ol { columns: 1; }
+    .toc { padding: 28px 24px; }
+    blockquote { padding: 18px 20px; }
+    .chapter-card, .new-frag { padding-left: 22px; padding-right: 22px; }
+    .cover::before { left: -20px; }
+    .stats .n { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="wrap">
+
+  <header class="cover">
+    <div class="kicker">Scourer Force · S1 · Narrative Archive</div>
+    <h1>烛火往事</h1>
+    <p class="sub">一道九点七米的缝，烧穿了十六年。缝的另一侧有人在等。他们等的，不一定是人类。</p>
+    <div class="meta">
+      <div>文档编号 <span>CH-00-NARR</span></div>
+      <div>状态 <span>剧情锁定</span></div>
+      <div>更新 <span>2026.08</span></div>
+      <div>结构 <span>八阶段</span></div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <ol>
+      <li><a href="#world">世界之殇</a></li>
+      <li><a href="#origin">起源行动</a></li>
+      <li><a href="#candle">烛火行动</a></li>
+      <li><a href="#scourer">噬霜</a></li>
+      <li><a href="#framework">章节框架与隐藏线索</a></li>
+      <li><a href="#new">新增叙事</a></li>
+      <li><a href="#finale">终章</a></li>
+    </ol>
+  </nav>
+
+
+  <section id="world">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>世界之殇</h2>
+    </div>
+
+    <h3>烛台：那道缝之前的安静</h3>
+
+    <p class="lead">贰〇肆捌年，十月十六日，事故前夜。</p>
+
+    <p>某国东部沿海半岛，北纬三十七度十四分十八秒，东经一百二十一度三十五分四十二秒。那座被命名为“烛台”的第四代增殖反应堆，在此刻显得格外安静。海风从东南方向吹来，带着盐和藻类的气味，越过三公里长的防波堤，撞在反应堆穹顶光滑的混凝土外壁上，然后消散在夜空中。</p>
+
+    <p>烛台不是一座普通核设施。它的官方身份是“国家中子源枢纽·民用同位素生产中心”，每年向全国三百余家医院供应医用钴-60和碘-131，支撑着数百万癌症患者的放射治疗。但在核工业圈子里，知道烛台的人都会在提到它时压低声音。</p>
+
+    <p>因为烛台的地下三层，藏着一台不该存在于这个世界的机器。</p>
+
+    <p>那台机器的官方代号是“画布”，但在参与项目的研究人员口中，它有另一个名字：“织网机”。它的原理并不复杂——用高能中子束在晶体材料的晶格间隙中“雕刻”数据位，每个数据位只有几个原子大小，一立方厘米的晶体可以存储相当于当时全球互联网总数据量一百倍的信息。如果画布成功，人类文明的所有知识——每一本书、每一幅画、每一首歌、每一段基因序列——都可以被刻进一块砖头大小的透明石头里，埋在地下，保存十万年。</p>
+
+    <p>画布项目的总工程师叫薛明远，四十七岁，中国科学院高能物理研究所出身，在烛台工作了十二年。他的办公桌上放着一张照片，是他女儿薛萤八岁时画的画——一个歪歪扭扭的太阳，旁边写着“爸爸，我等你回来吃晚饭”。</p>
+
+    <p>十月十六日晚上十一点，薛明远在画布实验室的控制台前做最后一次参数校验。明天上午九点，画布将进行第四十七次试运行。前四十六次全部成功，存储密度一次比一次高，离最终目标只差最后三个数量级。</p>
+
+    <p>薛明远保存了校验数据，锁上控制台，拿起外套，走出实验室。他经过那道厚达八十厘米的防爆门前时，停了一下。他回头看了一眼实验室中央那台银白色的聚焦装置，装置顶端的指示灯光一闪一闪，像一颗缓慢跳动的心脏。</p>
+
+    <p>他关上门，走上楼梯，回到地面。然后他开车回了家。</p>
+
+    <p>薛萤已经睡了。他在女儿床头坐了一会儿，把那张太阳画收进自己的公文包夹层里。他不知道自己为什么要这么做。</p>
+
+    <p>第二天早上八点四十五分，薛明远回到烛台。他在大门处刷卡时，门禁系统显示他的工牌一切正常。他没有注意到，系统日志里有一条来自两周前的更新记录，是由一个第三方供应商的维护账号操作的——那个账号的权限被提升到了管理员级别。</p>
+
+    <p>八点五十八分，冷却循环泵启动预检程序。系统一切正常。</p>
+
+    <p>九点整，画布项目第四十七次试运行开始。</p>
+
+    <p>没有人知道，在这个瞬间，一段仅有十七行代码的指令已经驻留在聚焦装置的主控程序中。它将冷却循环泵启动后零点三秒内产生的一个微小压力波，精确地引导向穹顶内壁第三道应力缓冲层的某条焊线上。那条焊线的材质在两周前的那次“系统更新”中，被一个不起眼的材料参数修改降低了百分之一点七的抗拉强度。</p>
+
+    <p>九点零一分，穹顶内壁裂开一道缝。弧长九点七米，最宽处二点三厘米。</p>
+
+    <p>没有爆炸。没有火光。没有警报。</p>
+
+    <p>只有一道缝。</p>
+
+
+    <h3>霜：并非来自此世的呼吸</h3>
+
+    <p>从裂缝中逸出的，不是常规意义上的放射性物质。</p>
+
+    <p>反应堆的自动抑压系统在裂缝出现后四分钟内即启动，向堆芯注入硼酸溶液，将裂变反应压制到安全水平以下。按照核事故的分级标准，这次泄漏被判断为“无放射性物质大规模释放风险”。现场应急人员花了两小时四十分钟完成了裂缝的临时封堵，并用环氧树脂和铅板做了多层覆盖。</p>
+
+    <p>没有人知道，在那两小时四十分钟里，一种人类从未记录过的物质已经从那条缝中源源不断地渗出，通过通风系统的排气管、通过应急门的密封间隙、通过墙体上每一个肉眼不可见的微孔，逸散到半岛上空的大气中。</p>
+
+    <p>它不是放射性物质。探测器上伽马和中子读数始终在安全范围内。</p>
+
+    <p>它也不是化学污染物。色谱-质谱联用仪上显示出一组未知的分子峰，但无法匹配任何已知数据库。</p>
+
+    <p>它像气体一样扩散，像液体一样在固体表面铺展，像生物一样“选择”方向——它倾向于向温度更低、湿度更高的区域移动。当晚十一点，烛台上空的气象气球在一个两千米高度的平流层逆温层中，首次检测到这种物质的集中存在。它的浓度很低，低到如果不是特意去分析那组数据就不会注意到。</p>
+
+    <p>第二天早上，气象卫星的红外云图上一片异常的暗红色区域，覆盖了半岛及周边一千公里范围的海空。气象学家在晨会上讨论了三分钟，得出结论：可能是异常的海雾与工业排放物的混合效应。他们把这片区域标注为“局部光化学烟雾事件”，然后去喝咖啡了。</p>
+
+    <p>到了第三天，那片暗红色区域已经扩展到了整个西太平洋上空。到第五天，北半球大部分地区都能在黄昏时分看到一种从未见过的晚霞颜色——不是橘红，不是粉紫，而是一种<strong>凝结的血块在铁锈上氧化后的颜色</strong>。</p>
+
+    <p>日光开始变弱。</p>
+
+    <p>最初的变化很微妙：人们发现正午的树影比昨天拉长了一点。然后是植物的变化：公园里的草坪不再在清晨时挂着露珠，因为叶片在夜间关闭了气孔，拒绝呼吸。再然后是动物的变化：城市里的鸽子不再成群飞行，而是单独站立在屋檐边缘，头歪向一边，像在听什么遥远的声音。</p>
+
+    <p>第一例人类病例出现在事故后第十八天。</p>
+
+    <p>患者是一名四十三岁的男性，烛台反应堆的操作员，事故当晚值班。他在家中出现皮肤瘙痒，最初以为是过敏，用了抗组胺药，没有效果。第二天，瘙痒变成灼痛，皮肤表面出现细密的、灰白色的网状纹路，像瓷器的冰裂纹。第三天，他开始出现记忆错乱——他能准确地描述三天前的事故现场细节，但记不住自己妻子的名字。</p>
+
+    <p>医生做了全套免疫学检查，结果令人困惑：他的T细胞和B细胞计数正常，但所有细胞的表面标记都呈现出一种“陌生人”信号——他的免疫系统把自己的体细胞识别为外来入侵者，正在全力攻击。攻击范围包括皮肤、肠道黏膜、神经鞘膜，以及血管内皮。</p>
+
+    <p>从第一例确诊到全球大流行，只用了不到六十天。</p>
+
+    <p>一种被称为“自体识别崩溃综合征”的疾病，从一个沿海半岛出发，沿着航空路线、海运航线、陆地边界，以指数级的速度席卷全球。它不挑年龄、性别、种族、贫富。唯一的规律是：居住在露天环境时间越长、接触自然空气越多的人，发病率越高。在通风良好的办公大楼里工作的白领，比在户外作业的建筑工人晚发病约一周。住在地下室的人，比住顶楼的人晚发病约十天。</p>
+
+    <p>这个规律后来被火种的研究人员解读为：霜是通过空气传播的。越接近地面、越接近户外，吸入量越大。</p>
+
+    <p>但霜不是毒药——它是一个<strong>改写器</strong>。</p>
+
+    <p>它进入人体后，不会直接破坏细胞，而是会<strong>改变化学信号的结构</strong>。它在中性粒细胞和巨噬细胞的表面生成一层伪装分子，让这些免疫哨兵把正常的组织细胞判定为“非我”。从那一刻起，你就不再是一个完整的个体了——你变成了自己免疫系统的敌人。</p>
+
+    <p>到贰〇肆捌年十二月底，全球确诊和疑似病例突破四十五亿。到次年二月底，死亡人数超过总人口的一半。到五月份，活着的、有完整意识的人类，估计不超过一亿。</p>
+
+    <p>然后，剩下的人开始分化。</p>
+
+
+    <h3>落尘与火种：人类的两条岔路</h3>
+
+    <p>绝大多数幸存者，在一两个月到半年之间，也陆续发病死亡。但存在一个约占总幸存者百分之十五到二十的亚群——他们在接触霜之后，没有出现免疫崩溃，而是出现了一种完全相反的变化。</p>
+
+    <p>他们的免疫系统以一种异常的方式“接纳”了霜。霜的聚合物没有攻击他们的细胞，而是被一层一层地沉积在皮下脂肪层、骨膜表面和肌肉筋膜之间。他们身上开始长出灰白色的枝状突起，从脊柱两侧开始，沿着肋骨和肩胛骨的轮廓蔓延，最终覆盖了大部分躯干和四肢。</p>
+
+    <p>这个过程中，他们的感官发生了剧变。视网膜对可见光的敏感度下降，但对红外波段变得极为灵敏——在完全黑暗的环境中，他们能“看到”热源轮廓。耳蜗的结构被霜的聚合物重新调整，高频听力损失，但低频振动感知范围扩大到人类正常水平的数倍。</p>
+
+    <p>更重要的是他们的呼吸系统。霜的聚合物在肺泡表面形成了致密的薄膜，这层薄膜对氧气和二氧化碳的交换效率只有正常肺部的百分之三十到四十，但它对氮气的通透性极高。他们的身体逐渐降低了对氧气的依赖，转向了以氮气为主要交换气体的代谢模式——这不是真正意义上的“呼吸氮气”，而是用氮气作为电子传递链中的辅助载体，在低氧环境中维持基础能量代谢。</p>
+
+    <p>这些人没有死，也没有疯。但他们不再和“未霜化”的人类居住在同一个世界里了。</p>
+
+    <p>他们从城市中离开，走向荒野。暗红色的日光下，他们灰白色的轮廓在城市废墟的阴影中缓慢移动，不发出声音，不留下脚印。他们不攻击人类——除非被攻击或挑衅。他们只是……在别处生活。</p>
+
+    <p>火种的官方档案称他们为“落尘”——落在地表灰尘中的一类生命。但在起源者的小队通讯中，他们有时被简称为“灰人”。</p>
+
+    <p>而另一条路，属于进入地下的人。</p>
+
+    <p>全球127座“火种”避难所，在事故发生后第四十五天到第九十天之间陆续关闭气密闸门。那些被选中进入火种的人，不一定是最强壮或最聪明的，但一定是在霜暴露测试中表现出了“低免疫反应性”的人。换句话说，他们的免疫系统对霜不那么敏感——不会强烈攻击，也不会完全接纳，而是保持一种<strong>僵持的、不稳定的中立状态</strong>。</p>
+
+    <p>火种提供了过滤空气、循环水和人工照明。在这里，霜的浓度被控制在极低的水平，不足以触发免疫反应。火种居民的面色苍白，皮肤光滑，没有一丝灰白色的纹路。他们看起来和事故前的人类一模一样。</p>
+
+    <p>但他们身上缺了什么东西。</p>
+
+    <p>一些心理学家在火种内部做过非官方调查，发现长期居住地下的居民普遍出现一种新的心理症状，他们称之为“钟声缺失症”。患者在安静的环境中会声称自己“听到一种不存在的声音”，描述为“像很远的地方有一座钟在敲，但敲到一半就停了，一直在等它敲完”。</p>
+
+    <p>没有人知道这种幻觉从何而来。火种管委会将其归类为“封闭环境综合征”并开具了镇静剂。</p>
+
+    <p>但有些患者在被问到“那座钟是什么声音”时，会给出一个相同的答案：“是闸门关上的声音。十五年前那一声之后，它就没再响过。”</p>
+
+    <p>十五年。</p>
+
+    <p>火种协议承诺的“重返地表”期限，是一万三千一百四十天乘以二又三分之一。</p>
+
+    <p>没有人知道为什么是这个数字。</p>
+
+    <p>没有人问过。</p>
+
+    <div class="divider">CH · 01 · END</div>
+  </section>
+
+
+  <section id="origin">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>起源行动</h2>
+    </div>
+
+    <h3>第十五年：承诺的尽头</h3>
+
+    <p>贰〇陆叁年，十月。</p>
+
+    <p>火种-07的日历显示：距离“重返地表”承诺的到期日，已经过去了两百一十三天。</p>
+
+    <p>两百一十三天前，火种管委会在内部屏幕上发布了那条让九千七百人陷入沉默和混乱的公告：“地表环境判定：不适宜人类重返。火种计划转入长期封闭阶段。具体期限：无限期。”</p>
+
+    <p>那条公告发布后的七十二小时内，火种-07发生了四十七起暴力冲突、十二起自杀事件和一起未遂的集体越狱——七十三名居民试图强行打开气密闸门，被安保系统释放的麻醉气体阻止。</p>
+
+    <p>然后，一切安静下来。</p>
+
+    <p>安静不是因为人们接受了现实。安静是因为火种-07的管委会在那之后做了一件所有人都没预料到的事。他们没有继续封锁信息，而是<strong>公开了一部分地表监测数据</strong>——真实的、未经修饰的数据。</p>
+
+    <div class="stats">
+      <div><span class="n">-37%</span><span class="l">二氧化碳浓度</span></div>
+      <div><span class="n">-9%</span><span class="l">氧气浓度</span></div>
+      <div><span class="n">+12%</span><span class="l">氮气浓度</span></div>
+      <div><span class="n">-6°C</span><span class="l">平均气温</span></div>
+      <div><span class="n">&lt;5%</span><span class="l">已知物种占比</span></div>
+    </div>
+
+    <p>全球植被覆盖面积比事故前扩大了约一倍，但那些植被中只有不到百分之五是已知物种——其余全部是霜覆盖下的“新植物”，它们的叶片是灰蓝色的，夜间会发出微弱的冷光。</p>
+
+    <p>这些数据让火种居民第一次真正理解了他们面对的是什么。</p>
+
+    <p>地表没有变成地狱。地表变成了<strong>一个陌生的、正在呼吸的、不属于人类的世界</strong>。</p>
+
+    <p>而管委会在公开数据的同时，发布了一份新的文件。</p>
+
+    <p>文件标题是：“起源行动纲要·最高机密·火种-07特遣队专属”。</p>
+
+    <p>这份文件的内容后来被每一名起源者反复阅读、记忆、甚至背诵。其核心段落是这样写的：</p>
+
+    <blockquote>
+      <p>“火种计划的核心目标已重新定义。十五年前我们进入地下是为了‘等待地表恢复’，但监测数据表明地表正在以不可逆的方式向新状态演变。这种演变对人类而言是不利的——它压缩了我们在室外无防护活动的窗口期，改变了食物链的基础，并产生了一种具有明确排他性的生态系统。</p>
+      <p>我们不称其为‘污染’或‘灾害’，因为它在自然意义上的确是一种演化。但人类作为火种的携带者，有权选择自己的生存路径。起源行动的任务是：以系统性的、科学的方式，对地表进行<strong>清洗</strong>。清洗的目标不是消灭霜——那是目前技术无法做到的——而是在关键区域制造‘空白区’，为人类未来的重返建立桥头堡。</p>
+      <p>清洗的手段是谐振清除器，其原理基于画布项目的副产品研究成果。每台清除器部署后可在半径十五米范围内将霜结构碎裂为无害的有机碎片。预计每十台清除器的联合作业可以建立一座直径五百米的‘安全岛’。</p>
+      <p>起源行动将分八个阶段进行，总历时预计二十四至三十个月。每一阶段完成后，火种将在地表建立起永久性前哨站，为后续大规模重返铺平道路。”</p>
+    </blockquote>
+
+    <p>文件的最后一行，用加粗字体写着：</p>
+
+    <blockquote>
+      <p><strong>“起源行动为最高机密行动。所有参与者不得在任何场合、以任何形式向行动序列之外的人员透露行动内容、目标坐标和人员伤亡数据。违规者将被取消火种居民资格——即驱逐至地表，永久性脱离火种保护。”</strong></p>
+    </blockquote>
+
+    <p>签署日期是贰〇陆叁年十月二十一日。</p>
+
+    <p>签署单位是“火种-07特遣队总指挥部”。</p>
+
+    <p>签署人签名处是一串编号：O-00001。</p>
+
+    <p>没有人知道O-00001是谁。那个编号从来没有在任何公开名单中出现过。</p>
+
+
+    <h3>起源者：被选中的人</h3>
+
+    <p>两千一百人。</p>
+
+    <p>这是火种-07七千三百名居民中，通过“服役资格评估”的人数。评估耗时三个月，内容包括体能测试、心理耐受度评估、应激决策模拟和——最关键的——实地暴露测试。</p>
+
+    <p>实地暴露测试的内容很简单：你穿着标准出勤装备，通过火种东侧的备用气密闸门，到地表待二十四小时。不需要做任何事，只需要站在那儿，让风吹你、让暗红色的日光晒你、让霜的气溶胶接触你的皮肤。</p>
+
+    <p>二十四小时后你回来。然后等待四十八小时。如果你的颈后没有出现灰白色纹路，如果你的免疫指标没有异常波动，你就通过测试。</p>
+
+    <p>通过率是百分之二十九。超过七成的人在二十四小时暴露后出现了免疫激活反应——不严重，不足以杀死他们，但足以让他们永远失去“去地表”的资格。</p>
+
+    <p>那两千一百人中，有部队服役经历的大约八百人，其余来自各行各业：有前中学教师、前快递员、前机械维修工、前护士、前公交车司机、前会计。他们被编入“火种-07特遣队”序列，分为五个营、二十五个小队，每队六到八人。</p>
+
+    <p>你被编入第三探索营、第七小队、工程手岗位。</p>
+
+    <p>你的专属编号是O-07421。你的颈后被植入了一片微米级的生物滤膜，生产批号是第三批、第十七号生产线。滤膜的标称有效期是七十一点九八小时——精确到这个位数是因为实验室给出的数据是一个平均值，而你领到的这一片在质检报告中实际测得的降解时间曲线显示，它在第七十二小时零七分钟时会到达失效临界点。</p>
+
+    <p>你随身携带的那台手持终端上，有一条从未公开的备注信息——是录入你的生物识别数据时，技术员手打的一段文字：</p>
+
+    <blockquote>
+      <p>“备注：该个体在实地暴露测试中，于第十六小时出现轻度鼻腔黏膜反应，第十七小时自行消退。未达到免疫激活阈值。建议安排至第三阶段任务（近距离接触目标区域）。”</p>
+    </blockquote>
+
+    <p>你从来没有见过那个技术员。你甚至不知道他的名字。但你知道一件事：你被编入第三营，被安排到第七小队，被分配到工程手岗位——这一切都不是随机的。火种-07的某个人在评估你的测试数据后，做出了一个判断：“这个人应该离烛台更近一点。”</p>
+
+    <p>你没有证据。你只是有这种感觉。</p>
+
+
+    <h3>装备与负重：你要带下去的东西</h3>
+
+    <p>每次出勤，你的标准装备清单如下。</p>
+
+    <h4>武器系统</h4>
+
+    <p><strong>主武器</strong>：R-9型无托式突击步枪，口径5.56毫米，配三十发弹匣。枪身内部加装了“抗霜涂层”，防止霜的聚合物在枪机活动间隙中沉积。有效射程三百米，但在这个距离上你通常看不清目标——暗红色的日光下，人眼的最佳辨识距离不超过一百五十米。</p>
+
+    <p><strong>副武器</strong>：T-7型电击防护器，非致命性武器，射出高压电击飞镖。它的主要用途不是对付落尘——落尘对电击有异常高的耐受——而是对付其他火种派出的“守夜人”小队。你的任务守则里有一条明确的指令：“与敌对火种人员遭遇时，优先使用非致命手段控制对方。只有在确认对方使用了致命武力的前提下，方可使用实弹。”</p>
+
+    <h4>防护与生命维持系统</h4>
+
+    <p><strong>外骨骼（轻型）</strong>：框架式，重约十二公斤，提供下肢支撑和腰部辅助。它不密封、不增压，但它配备了一组环境传感器，可以实时监测你周围空气中的霜浓度、温度、湿度和风向，并在读数超过危险阈值时发出警报。</p>
+
+    <div class="terminal">
+      <div><span class="k">当前霜浓度</span> <span class="v">___ 单位</span></div>
+      <div><span class="k">安全阈值</span> <span class="v">300 单位</span></div>
+      <div><span class="k">建议折返</span> <span class="v">600 单位</span></div>
+      <div><span class="k">危险阈值</span> <span class="r">800 单位</span></div>
+      <div><span class="k">滤膜剩余</span> <span class="g">71:58:00</span></div>
+    </div>
+
+    <p><strong>阻隔霜</strong>：一种凝胶状物质，装在一个一百五十毫升的软管里，挤出来是半透明的乳白色。你需要每六小时在裸露皮肤上重新涂抹一遍，它可以物理性地阻挡霜气溶胶的附着，原理类似在皮肤表面形成一层“光滑的、不易粘附的膜”。涂抹时会有轻微的灼热感，持续约三分钟后消退。你的任务简报里有一条后勤说明：“阻隔霜为实验室合成品，配方来自画布项目的结晶学数据。每一支的保质期为出勤前七十二小时。过期使用后果自负。”</p>
+
+    <p><strong>抗霜药剂</strong>：三支预充式注射器，装在一个保温套里。如果你的滤膜读数显示消耗速度异常，或者你在任务中感到颈部出现灼热感，你需要立即注射一支。药剂的作用是“临时增强滤膜的抗渗透能力”，但副作用是注射后四小时内会出现手部颤抖和轻度头晕。你的小队医疗手会负责监测注射时机。</p>
+
+    <h4>核心任务装备</h4>
+
+    <p><strong>谐振清除器（便携型）</strong>：重三十七点四公斤，折叠状态尺寸为六十乘四十乘三十厘米。它是你小队最重要的装备，也是你们出现在地表的主要原因。展开后是一根高约二点二米的柱状装置，底部有四个可调节的支撑脚，顶部是一个由八片钛合金叶片组成的谐振头。激活后，谐振头会释放频率为十七点四赫兹的声波，配合内部加热元件产生的六百五十摄氏度高温，在半径十五米范围内将霜的聚合物链断裂为小分子碎片。部署需要三分钟，激活后需要持续校准至少十五分钟。校准期间，清除器对落尘有极高的吸引力——原因尚不明确，但目前的理论认为霜的聚合物在断裂时会释放一种落尘能感知到的“信号”。</p>
+
+    <p><strong>探测器（手持型）</strong>：尺寸比一台旧手机略大，正面是显示屏，背面是一个微型气泵和光谱传感器。按下启动键后气泵开始吸气，光谱传感器在零点三秒内分析空气中的霜颗粒浓度，数值实时显示在屏幕上。你的探测器在出厂时被校准过，基准值设定为“在火种内部过滤空气中的读数归零”。出勤后，任何一个高于零的读数都代表霜的存在。</p>
+
+    <p><strong>回收容器</strong>：一个三层密封的金属罐，内胆用玻璃衬里。任何你从地表带回来的样本——气体样本、土壤、水、植物碎片、以及任何“看起来像记录介质的东西”——都必须先用一层密封膜包裹，再放进罐中，然后罐体自身需要旋紧外层密封盖。你的任务手册上有一行标注：“回收容器在任何情况下均不得在火种内部以外的地方打开。违规者将被隔离四十八小时。”</p>
+
+    <h4>个人物品</h4>
+
+    <p><strong>任务简报（纸质）</strong>：一张A4大小的防水纸，正反两面打印。上面写着本次任务的目标坐标、路线建议、优先度排序、预计时长和风险等级。简报的最下方有一段手写的、印刷体无法模拟的字段——“备注”——由任务调度员手写填入。这个字段的内容每次都不一样，有时是“注意：目标区域东侧有断层”，有时是“建议在第三检查点更换阻隔霜”，有时是“如果你在目标区域看到一座蓝色的小房子，不要靠近”。</p>
+
+    <p><strong>密封袋</strong>：十个，塑料材质，自封口。用途没有被写在任何正式装备清单里，但每一名起源者都习惯性地带上它们。有些人在里面装过一片没有霜覆盖的树叶，有些人在里面装过一块写着旧世界文字的告示牌碎片，有些人在里面装过一只死去的小鸟——灰蓝色的羽毛，眼睛闭着，没有被霜覆盖。</p>
+
+    <p><strong>照片</strong>：你的个人物品里，还有一张不属于装备清单的东西。可能是一张旧证件照，可能是一张家人合影，可能是一张从某本杂志上撕下来的风景图。没有人在出发前检查你的口袋，所以每个人都会带一点“不属于这里”的东西。它没有什么实际用途，只是在你坐在地表某处废墟的阴影下、等待清除器完成校准时，你可以把它拿出来看一眼，然后想起十五年前你进入火种时忘了带走的那个世界。</p>
+
+
+    <h3>三十六小时：你的生命是一根倒计时</h3>
+
+    <p>你颈后的那片滤膜，是一层微米级的聚合物-酶复合结构。它的工作方式很像一道“门”。</p>
+
+    <p>当霜的气溶胶接触到你的皮肤和呼吸道黏膜时，滤膜中的特异性酶会主动捕捉霜的聚合物分子，将其切割成更小的片段，然后通过你的淋巴系统排出体外。这个过程是持续进行的——即使你静止不动，只要你在呼吸、只要你的皮肤在接触空气，滤膜就在工作。</p>
+
+    <p>滤膜中的酶是不可再生的。从它被植入的那一刻起，它就在以恒定的速率消耗自己。七十一点九八小时后，酶的活性将降至初始值的百分之五以下，丧失捕捉和切割霜聚合物的能力。</p>
+
+    <p>届时，霜将直接接触你的组织细胞。你的免疫系统将被触发——而且不会再停下来。</p>
+
+    <p>你每次出勤的倒计时，从气密闸门打开的那一瞬间开始跳动。你头盔显示器右上角有一个红色的数字，精确到秒，它永远在减少。</p>
+
+    <p>你在执行任务时做的一切决策，都必须在这个数字归零之前完成。</p>
+
+    <p>这就是“搜打撤”的时间约束的由来。</p>
+
+    <p>你不是在探索一个世界。你是在一个不断收紧的绳套里完成一系列必须完成的事。</p>
+
+    <p>你<strong>搜</strong>，因为你需要找到目标、找到样本、找到答案——但你必须在倒计时允许的范围内搜。超过某个时间点还没找到，你就必须放弃、折返、保全自己。</p>
+
+    <p>你<strong>打</strong>，因为落尘不会和你讲条件、守夜人不会和你讲理由、霜不会和你讲仁慈——但每一次战斗都消耗时间，消耗体力，消耗滤膜。每一次开枪都让你离归零更近一步。</p>
+
+    <p>你<strong>撤</strong>，因为这是你唯一还能回来的方式。回去，重新校准滤膜，重新补充阻隔霜，重新核对任务简报上的坐标，然后再次出发。</p>
+
+    <p>回到地表。回到烛台。</p>
+
+    <p>回到那道缝的阴影下面。</p>
+
+    <div class="divider">CH · 02 · END</div>
+  </section>
+
+
+  <section id="candle">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>烛火行动</h2>
+    </div>
+
+    <h3>行动定义：起源行动的影子</h3>
+
+    <p>“烛火行动”这四个字，没有出现在任何一份官方文件中。</p>
+
+    <p>它不存在于任务调度系统的数据库中，不在任务简报的标题栏上，不在出勤日志的归档目录里。你第一次听说这个词，是某次出勤回来后，在休息室里听到两名第三营的侦察手低声交谈时提到的。</p>
+
+    <blockquote>
+      <p>“下周三的烛火轮次，你们小队排到了吗？”</p>
+      <p>“排到了。第五阶段，北翼。听说那边比东翼深两层。”</p>
+      <p>“两层？那不是已经到——”</p>
+      <p>“别问了。去了就知道了。”</p>
+    </blockquote>
+
+    <p>你没有插话。你只是记住了那个词。</p>
+
+    <p>后来你在自己的任务记录里做了标记，试图找出“烛火”出现的规律。你发现：你所在的第七小队，每次被分配的任务地点都围绕着一个共同的圆心——烛台。无论任务类型是侦察、采样、清除还是搜救，你们的坐标总是离烛台越来越近。而且，在任务简报的备注栏里，每隔两到三次任务就会出现一行手写的缩写：<strong>CH-0X</strong>。</p>
+
+    <p>CH＝烛火。后面的数字，似乎是层数。</p>
+
+    <p>你没有向任何人求证。但你开始在自己的密封袋里偷偷留一份笔记，记录每次任务中观察到的异常细节：某次在烛台周边发现的旧式摄像头仍亮着红灯、某次在反应堆大厅外围听见的有规律的敲击声、某次在隔离墙涂鸦中看到的一组坐标数字。</p>
+
+    <p>你开始拼凑烛火行动的全貌。</p>
+
+    <p>它不是一个“任务”。它是一条<strong>路径</strong>。</p>
+
+    <p>起源行动的官方目标是“清洗地表、建立安全岛”。但烛火行动的目标，在没有人明说的情况下，正在将你一步步引向烛台的最深处——引向那道缝，引向画布实验室，引向那个持续照射了十六年的中子束的源头。</p>
+
+    <p>烛火行动最初被设计为四个阶段。但在第一次总攻失败、第二小队全员阵亡之后，指挥部将行动拆分为<strong>八个阶段</strong>——每一阶段只推进一小步，每一阶段都以“确认前一步没有引发不可控反应”为前提。八个阶段加起来，标准任务数量翻了一倍。你的每一次“搜打撤”，都是在烛火行动的框架内完成的。</p>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 01 · 灯塔</span>
+      <h3>第一阶段 · 信标（烛台外围）</h3>
+      <p class="goal">建立信标网络 · 绘制地形图 · 确认烛台结构</p>
+
+      <p>第一阶段的核心目标是：<strong>在烛台外围建立一套永久性的信号中继网络。</strong></p>
+
+      <p>你前期的侦察任务和清除任务，在烛台周边形成一个半径约十二公里的扇区。这个扇区从火种-07的东侧出口开始，沿着海岸线向南延伸至烛台防波堤的外缘，然后向内陆折返约八公里，形成一个不规则的半圆形。</p>
+
+      <p>在这个半圆形内，你和你的战友们部署了六座“信标”。每座信标由一台小型谐振发生器、一台太阳能电池板和一套信号中继设备组成。它的作用有三层。</p>
+
+      <p><strong>第一层</strong>：每天两次自动发射短促的谐振脉冲，在局部范围内将霜浓度降低约百分之十到十五，维持一个“低霜走廊”，让你和其他起源者可以在前往烛台的路上减少滤膜消耗。</p>
+
+      <p><strong>第二层</strong>：中继火种与出勤小队之间的通信信号。烛台半岛的地形和霜的电磁干扰使常规无线电的有效距离缩短了百分之七十，信标网络的建立让火种-07可以在烛台外围十七公里范围内与小队保持清晰语音通信。</p>
+
+      <p><strong>第三层</strong>：这一层没有写在任何简报里。每座信标的地基中埋入了一个小型的地震感应器，持续记录烛台方向传来的地下震动数据。这些数据实时回传至火种-07的某个实验室——不是特遣队的作战指挥中心，而是生物适配实验室的深层数据分析组。</p>
+
+      <p>你是在安装第四座信标时偶然注意到这一点的。任务简报上写的是“标准中继设备安装”，但你在搬运设备箱时，发现箱子底部有一个额外的、没有在清单上列出的夹层。夹层里是一块黑色的、手掌大小的金属盒，盒面上没有任何标识，只在侧面有一个微小的指示灯，灯的颜色在闪烁——绿色的、每隔十秒闪一次。</p>
+
+      <p>你合上了夹层，没有告诉任何人。</p>
+
+      <p>第一阶段的最后一个任务，是前往烛台隔离墙东北方向约八百米处安装第六座信标。你到达现场时，发现那里的地面有一片奇怪的凹陷——形状像是一个大型物体被从上方垂直压入地面后又被移走留下的印记。印记的边缘土壤呈灰白色，霜的浓度极高，探测器读数跳到七百三十。</p>
+
+      <p>你的队长看了看读数，说：“这里以前放过什么东西。”</p>
+
+      <p>你没有回答。你只是在安装信标时，顺手在凹陷底部取了一小撮土样，放进密封袋。</p>
+
+      <p>回去后，火种-07的分析报告显示：那撮土样中含有微量的钛合金碎屑，合金成分与火种内部的某类设备外壳一致——但编号不属于已知装备清单。</p>
+
+      <p>第一条隐藏线索浮现了。</p>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 02 · 胎动</span>
+      <h3>第二阶段 · 霜径（隔离墙内侧）</h3>
+      <p class="goal">渗透隔离墙 · 侦察附属建筑 · 建立临时驻地</p>
+
+      <p>第二阶段的任务重心从“外围布设”转向“向内渗透”。你第一次穿过隔离墙的缺口，进入烛台主厂区的外围地带。</p>
+
+      <p>隔离墙内侧的空间比你预想的要大得多。墙体和主厂房之间有一片宽约四十米的缓冲区，地面上覆盖着一层薄薄的灰白色沉积物，踩上去会发出细碎的、像踩在干枯海藻上的声音。缓冲区里散落着事故当夜没能撤离的车辆——一辆载着医疗同位素运输罐的卡车、两辆消防车、一辆车门敞开的通勤大巴。大巴的座椅上还留着乘客的随身物品：一只女式手提包、一件叠好的外套、一个儿童的水壶。</p>
+
+      <p>你在第二阶段部署了三座临时驻地。每座驻地由两顶帐篷、一台小型谐振发生器和一套滤膜校准设备组成。驻地的作用是让你和你的小队在深入主厂房之前有一个可以短暂停留、补充阻隔霜、检查装备的中转站。</p>
+
+      <p>但你很快发现，驻地并不安全。第三次回到驻地时，你发现帐篷的门帘被动过——不是风吹的那种动，是从内侧被拉开的、有明确方向的动。帐篷里没有丢东西，但你放在折叠桌上的任务简报被人翻过，某一页的角被折了起来，折痕很新。</p>
+
+      <p>你把这件事报告给了队长。队长沉默了很久，然后说：“换驻地。不要在同一位置停留超过两次。”</p>
+
+      <p>第二阶段最让你不安的，是隔离墙内侧的霜浓度分布。它不是均匀的——有些区域的读数低得反常，只有两百左右，低到几乎可以摘下头盔。你第一次遇到这种“低霜区”时，以为探测器坏了。你拍了拍探测器，读数没变。你摘下头盔，吸了一口气——空气是冷的，干的，带着一点金属味，但确实是干净的。</p>
+
+      <p>你在那片低霜区里站了很久。你不记得自己上一次在户外自由呼吸是什么时候了。你甚至产生了一个荒谬的念头：也许这里可以住人。也许火种的“重返地表”计划，可以从这片低霜区开始。</p>
+
+      <p>然后你看到了地面上的痕迹。那片低霜区的正中央，有一圈直径约五米的圆形区域，霜浓度几乎为零。圆圈的边缘非常整齐，不是自然形成的。圆圈内部的地面上，有人用石头摆了一个符号——一个圆，中间一条竖线，竖线顶端一个点。</p>
+
+      <p>你拍了照片，带回了火种。分析组告诉你：这个符号在火种-07的档案里没有记录，但在火种-00的旧通信记录中出现过——出现频率很高，上下文不明。</p>
+
+      <p>分析组没有告诉你的是，这个符号在守夜人的装备上也被发现过。它是守夜人的标记。</p>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 03 · 霜径</span>
+      <h3>第三阶段 · 霜径（反应堆大厅外廊）</h3>
+      <p class="goal">进入主厂房外廊 · 定位防爆门 · 首次接触大厅结构</p>
+
+      <p>第三阶段是你第一次真正走进烛台主厂房的外廊。</p>
+
+      <p>外廊是一条宽约六米的环形通道，环绕着反应堆大厅的外壁。通道的墙壁上每隔十米有一盏应急灯，其中大约三分之一还亮着——发出一种昏黄的、电压不稳的光，像快要燃尽的蜡烛。你后来才知道，这些灯已经亮了十六年，靠的是反应堆停机后残余的衰变热驱动的小型热电偶。</p>
+
+      <p>外廊的地面上有积水。水是灰白色的，表面浮着一层薄薄的霜膜。你踩过去的时候，霜膜会碎裂，露出下面更黑的水。你尽量避开积水，但有些地方绕不过去——水太深了，没过了你的靴口。</p>
+
+      <p>你在这段期间总共进入了烛台主厂区七次。每一次你都会注意到一些细节。</p>
+
+      <p><strong>第一次</strong>：反应堆大厅东侧的楼梯间里有一具穿着白色实验服的骸骨，坐在墙角，双手抱膝，姿势像是在躲避什么。他身旁有一个打开的防水箱，箱子里空空荡荡，但箱盖内侧贴着一张照片——是一个小女孩，在放风筝。照片背面写着“薛萤，十岁”。</p>
+
+      <p><strong>第二次</strong>：你在大厅二层的控制室里发现了一台还在运转的屏幕，屏幕上显示着一组不停滚动的数字，格式是“CH-47-RUN-******”后面是一串天文数字。屏幕右下角有一个闪烁的提示：“目标坐标锁定中·请勿关闭电源”。</p>
+
+      <p><strong>第三次</strong>：你在通往地下的防爆门前做了第一次谐振清除尝试。清除器工作了十四分钟，融掉了大约二十厘米厚度的霜层，但门的表面仍然被覆盖着至少半米厚的结晶。你隔着那层结晶看到了门上的字牌——“画布实验室·B3·授权人员仅限”。</p>
+
+      <p><strong>第四次</strong>：你在反应堆大厅的穹顶正下方站立了不到九十秒。你抬头看那道缝的时候，发现它和你上一次看到的时候不一样了——它变得更长了。具体长了几厘米你无法精确判断，但你确定它的两端多出了两条细如发丝的裂纹，向两侧延伸。而且，那道透出的蓝光比以前更亮了一点。</p>
+
+      <p><strong>第五次</strong>：你在大厅西侧的一处坍塌走廊里发现了一块嵌在墙里的保险柜。柜门已经被压变形，但还锁着。你用了半个小时才把它撬开。里面是一叠纸质的实验日志，日期是贰〇肆捌年十月十四日到十六日——事故前三天的记录。你只来得及翻了第一页，就被队长的撤退指令打断。你把整叠日志塞进了回收容器。</p>
+
+      <p>回到火种后，你在自己休息室里读完了那叠日志。</p>
+
+      <p>日志中的一部分内容让你一夜没能入睡。其中一页记录着：“第四十六次试运行成功。存储密度达到理论值的百分之九十七点三。薛工说再做一次就能达到目标。但薛工今晚看起来很焦虑。我看见他一个人站在聚焦装置前面，站了二十多分钟，然后他拿出一张纸写了什么，放进了控制台抽屉里。我问他在写什么，他说‘没什么，写个备注’。”</p>
+
+      <p>你翻遍了那叠日志的其他页面，没有找到那张“备注”。</p>
+
+      <p>但日志最后一页的末尾，薛明远的签名下面，有一行用铅笔写的、几乎看不出痕迹的小字：</p>
+
+      <blockquote>
+        <p><strong>“如果第四十七次出了问题——告诉别人，不是我的错。”</strong></p>
+      </blockquote>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 04 · 胎动</span>
+      <h3>第四阶段 · 胎动（反应堆大厅内层）</h3>
+      <p class="goal">进入大厅内层 · 测绘穹顶裂缝 · 建立滤膜补给点</p>
+
+      <p>第四阶段是你第一次进入反应堆大厅的内层——穹顶正下方的那片圆形空间。</p>
+
+      <p>大厅内层的空间比你从外廊看进去时要大得多。穹顶的最高点距离地面约六十米，内壁上覆盖着厚厚的霜层，像一层白色的、凹凸不平的皮肤。那道缝就在穹顶的正中央，弧长九点七米，最宽处二点三厘米——你带来的激光测距仪测出的数据和事故报告完全一致。但你的眼睛告诉你，它比你第一次看到时更长了一点。</p>
+
+      <p>你在内层的东北角建立了一个滤膜补给点。补给点由三个密封箱组成：一个装滤膜校准设备，一个装阻隔霜和抗霜药剂，一个装应急口粮和饮水。补给点的位置是队长选的——靠近大厅的通风竖井，霜浓度相对较低，而且有一条直通外廊的撤离路线。</p>
+
+      <p>补给点建成后的第一次使用，你就发现了问题。你打开装滤膜校准设备的箱子，里面的设备完好无损，但箱子底部压着一张纸——一张手写的、字迹工整的纸，纸上写着：</p>
+
+      <blockquote>
+        <p>“你们在这里建补给点，说明你们已经开始认真了。很好。但你们选的位置不对。通风竖井在事故后第四年被霜堵死了，现在的气流方向是反的。你们闻到的‘低霜空气’是从地下三层漏上来的。不要再往竖井里扔东西了。它会不高兴。”</p>
+      </blockquote>
+
+      <p>你拿着这张纸去找队长。队长看完之后，脸色很难看。他问你：“你确定这个箱子在我们离开期间没有人动过？”</p>
+
+      <p>你说你确定。箱子的密封条是完好的，锁是完好的，箱盖上积的灰尘没有被破坏的痕迹。</p>
+
+      <p>队长把那张纸折好，放进了自己的口袋。他说：“这件事不要写进报告。”</p>
+
+      <p>你没有问为什么。但你后来在自己的密封袋里，也留了一张纸。你在纸上写了一句话，放回了那个箱子的底部：</p>
+
+      <blockquote>
+        <p>“你是谁？”</p>
+      </blockquote>
+
+      <p>下次出勤时，你打开箱子。纸还在。你写的那句话下面，多了一行字，字迹和之前那张纸一模一样：</p>
+
+      <blockquote>
+        <p>“一个在你们之前就下来过的人。你们叫我守夜人。我不喜欢这个名字，但我懒得改。”</p>
+      </blockquote>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 05 · 黑曜石</span>
+      <h3>第五阶段 · 蚀（画布实验室前厅）</h3>
+      <p class="goal">打开防爆门第一道锁 · 进入前厅 · 接触画布日志</p>
+
+      <p>第五阶段是烛火行动的转折点。你不再是“侦察”和“接近”——你在<strong>进入</strong>。</p>
+
+      <p>这个阶段的任务核心是：打开画布实验室的防爆门第一道锁，进入前厅，获取画布项目的运行日志。</p>
+
+      <p>防爆门有三道锁。第一道是机械锁，需要物理破拆；第二道是电子锁，需要权限卡；第三道是生物锁，需要薛明远本人的虹膜或指纹。你的小队在第五阶段只完成了第一道锁——用两台谐振清除器同时作业，连续激活四十分钟，融掉了防爆门前约六十厘米厚的霜层，然后用液压剪和角磨机切开了机械锁的锁芯。</p>
+
+      <p>第二道锁没有完成。你的小队尝试了三种权限卡，全部被系统拒绝。电子锁的面板上显示着一行小字：“权限已注销·请联系项目总工程师。”</p>
+
+      <p>但第一道锁打开之后，前厅的门也松动了。你们用撬棍把前厅的门撬开了一条缝，刚好够一个人侧身挤进去。</p>
+
+      <p>前厅是一个不到二十平方米的房间。房间的墙壁上挂着一排已经褪色的照片——是画布项目组成员的合影。照片里的人穿着白色的实验服，站在聚焦装置前面，笑得很开心。照片下方有一行烫金的字：“画布项目组·贰〇肆柒年度合影”。</p>
+
+      <p>你在照片里找到了薛明远。他站在最右边，比其他人矮半个头，戴着眼镜，表情不太自然，像是在被要求笑的时候勉强扯了一下嘴角。他的右手边站着一个女孩——不是薛萤，是另一个女孩，大约二十出头，穿着实习生的蓝色工牌。</p>
+
+      <p>你在前厅的办公桌上找到了一台还能开机的旧电脑。电脑的硬盘里存着画布项目的运行日志，从贰〇肆陆年项目启动到贰〇肆捌年十月十七日，一共八百多天的记录。你把日志全部拷进了一个加密U盘，带回了火种。</p>
+
+      <p>日志的最后三天，记录很少。十月十四日只有一行：“参数校验，一切正常。”十月十五日只有一行：“薛工今天没来。”十月十六日也只有一行：“薛工来了，在实验室待了一整晚。”</p>
+
+      <p>十月十七日的记录是空的。硬盘里只留下了一个名为“备注”的文本文件，文件大小为零字节。</p>
+
+      <p>你打开那个零字节的文件。里面什么都没有。但文件的创建时间是贰〇肆捌年十月十七日，凌晨两点四十一分——正是那道缝出现的时间。</p>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 06 · 黑曜石</span>
+      <h3>第六阶段 · 蚀（画布实验室主厅）</h3>
+      <p class="goal">打开防爆门第二道锁 · 进入主厅 · 接触聚焦装置</p>
+
+      <p>第六阶段是你真正进入画布实验室主厅的阶段。</p>
+
+      <p>第二道电子锁的破解，是靠一张你在第五阶段找到的权限卡。那张卡属于照片里那个实习生——她的名字叫“林晚”，工牌上的编号是“CB-047”。权限卡的有效期早已过期，但卡的芯片里还残留着一条未注销的临时权限：<strong>“维护模式·仅限一次”</strong>。</p>
+
+      <p>你用这张卡刷开了第二道锁。锁打开的瞬间，门内传来了一声低沉的嗡鸣——不是机械的声音，是某种电子设备在长时间休眠后被唤醒的声音。</p>
+
+      <p>主厅比你想象中更大。聚焦装置立在主厅的正中央，银白色的金属外壳被霜包裹了百分之八十的表面，只留下一块控制面板露在外面。面板上仍显示着数据——十六年从未中断的运行记录，累计照射时长，焦点偏移坐标。那组坐标正是那道缝的精确位置。</p>
+
+      <p>你在主厅的角落里发现了一间小隔间。隔间的门没有锁，门上贴着一张手写的纸条：“薛工休息室·请勿打扰”。你推开门，里面是一张折叠床、一个书架、一张书桌。书桌上放着一张照片——是薛萤的画，那个歪歪扭扭的太阳。照片旁边有一本翻开的笔记本，笔记本的最后一页写着：</p>
+
+      <blockquote>
+        <p>“我数过了。从缝出现到现在，一共是五千八百四十三天。我每天都在数。我不知道我在等什么。也许我在等有人下来。也许我在等有人告诉我，我做的是对的。”</p>
+      </blockquote>
+
+      <p>笔记本的下一页被撕掉了。撕痕很新，不像是十六年前的痕迹。</p>
+
+      <p>你在控制台下方的角落里找到了一个黑色方块。你拔出了它。</p>
+
+      <p>然后你听到了那个声音——从你头盔耳机里传出的、清晰的、正在说话的人声。</p>
+
+      <div class="voice">你能听到我吗？你拔掉了保持器。我现在可以跟你说话了。那道缝的另一侧，是另一个火种。我们在这里等你们来，已经等了十六年。请——</div>
+
+      <p>声音断了。</p>
+
+      <p>但那一瞬间的信息量，已经足够让你明白一件事：</p>
+
+      <p><strong>烛台不是事故的终点。烛台是某个更大计划的中继站。</strong></p>
+
+      <p>画布项目不是在存储数据——它在<strong>传输数据</strong>。那道缝不是裂开的——它是<strong>被烧穿的</strong>。聚焦装置持续照射了十六年的目标，根本就不是那块晶体样本。它的目标始终是穹顶的那个点。中子束用了十六年的时间，一点一点地烧穿了反应堆的穹顶、烧穿了空气层、烧穿了岩石圈——</p>
+
+      <p>它烧出了一条通道。从地下的画布实验室，通向裂缝另一侧的某个地方。那个地方有人，在等你。</p>
+
+      <p>你带回的那个黑色方块，在你走出防爆门的那一刻，表面浮现出了一行新的字：</p>
+
+      <blockquote>
+        <p><strong>“六个标准任务之后，带一块未被霜覆盖的石头回到这里。石头要大——你的拳头那么大。它会告诉你，通往火种-00的路在哪里。”</strong></p>
+      </blockquote>
+
+      <p>你关上了防爆门，把那行字记在心里。</p>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 07 · 织网</span>
+      <h3>第七阶段 · 回声（裂隙前庭）</h3>
+      <p class="goal">寻找未被霜覆盖的石头 · 破解回响协议 · 进入裂隙前庭</p>
+
+      <p>第七阶段是所有章节中最短、但信息密度最大的部分。你不再频繁出勤——你的滤膜已经被消耗到了一定程度，生物适配实验室给出的建议是“间隔四十八小时以上才可再次出勤”。</p>
+
+      <p>但你依然出勤了。因为你有任务要做。</p>
+
+      <p>第七阶段的任务不再围绕“地点”，而是围绕“物体”——你在寻找一件东西。你在烛台的所有区域中搜索一块“未被霜覆盖的石头”。这件事听起来简单，但在霜浓度超过八百的环境中，任何暴露在空气中超过几天的物体表面都会被霜覆盖。你需要找到的，是那块被保护起来的石头——藏在密封容器里、嵌在混凝土夹层中、或者被压在某个从不通风的角落。</p>
+
+      <p>你花了三次任务才找到它。</p>
+
+      <p>它在一面墙的夹层里，被一层铅板包裹着，铅板外面涂着密封蜡。你用刀撬开铅板的时候，石头滚落出来——拳头大小、黑色、表面光滑，像一块被河流冲刷过的卵石。但它的表面没有霜。一块在烛台内部待了十六年的石头，表面干干净净。</p>
+
+      <p>你把它放进了回收容器。</p>
+
+      <p>然后在一次你不被要求出勤的日子里，你违反规定，独自一人（或者带着你信任的队友）回到了画布实验室。你打开了防爆门，走到控制面板前，把那块石头放在了聚焦装置基座旁边的一个凹槽里——那个凹槽的形状和石头完美吻合，像是早就为它预留的位置。</p>
+
+      <p>石头嵌入凹槽的瞬间，聚焦装置表面的霜层一片一片地碎裂脱落。装置发出了低沉的嗡鸣声，控制面板上出现了新的界面——一个之前从未显示过的菜单。</p>
+
+      <p>菜单上只有一个选项：</p>
+
+      <blockquote>
+        <p><strong>“激活回响协议·此操作不可逆转”</strong></p>
+      </blockquote>
+
+      <p>你犹豫了。</p>
+
+      <p>但你看到了面板角落里的另一行字——之前被霜覆盖、现在露出来的字：</p>
+
+      <blockquote>
+        <p><strong>“薛明远 · 2048.10.16 · 我选择相信。”</strong></p>
+      </blockquote>
+
+      <p>你按下了确认。</p>
+
+      <p>聚焦装置的中子束不再向穹顶照射——它转向了地下。装置底部的地板开始震动，然后裂开，露出一个洞口。洞口向下延伸，看不到底。洞口边缘有一排钢质阶梯，每一级上都有脚印——旧脚印，十六年的灰尘覆盖着它们。</p>
+
+      <p>你向下看。洞口深处有光——不是蓝光，是温暖的黄色光。像一盏灯。</p>
+
+      <p>一个声音从下面传来——就是那个在你头盔里说话的声音，但现在它更近了，更真实了，像是就在洞口下面不远处站着。</p>
+
+      <div class="voice">下来吧。我们已经等了很久了。</div>
+
+      <p>你迈出了第一步。</p>
+    </div>
+
+
+    <div class="chapter-card">
+      <span class="code">PHASE 08 · 织网</span>
+      <h3>第八阶段 · 回声（裂隙内部）</h3>
+      <p class="goal">沿裂隙下行 · 接触火种-00 · 完成回响协议</p>
+
+      <p>第八阶段是你沿着裂隙内部的钢质阶梯向下走的阶段。</p>
+
+      <p>阶梯比你想的要长。你走了大约二十分钟，才看到第一处平台。平台的墙壁上有一块锈迹斑斑的金属牌，牌上刻着：“火种-00·应急通道·往下三百米”。你算了一下：三百米，大约还要走十五分钟。</p>
+
+      <p>平台的地面上有一排物资箱。箱子是军用规格的，外面包着一层铅皮，铅皮上贴着褪色的标签。你打开最上面一个箱子，里面装着一排密封的罐头、一捆绷带、两支抗霜血清，还有一张手写的清单。清单的最后一行写着：“给下来的人。别客气。我们上面还有。”落款是一个没有名字的编号：O-00001。</p>
+
+      <p>你盯着那个编号看了很久。O-00001。签署《起源行动纲要》的那个编号。你一直以为那个编号属于火种-07的某个人，属于特遣队的某个高层。但现在你知道了：O-00001的物资箱，在裂隙内部。在火种-00的地盘上。</p>
+
+      <p>你继续往下走。</p>
+
+      <p>阶梯的尽头是一扇圆形的气密门。门是开着的，门内的灯光是温暖的黄色。你走进去，看到了一条走廊。走廊的墙壁是白色的，干净得不像是十六年没有人打扫的地方。墙壁上挂着几幅画——是儿童画，画的是太阳、房子、小鸟。画的下方用铅笔写着名字：“薛萤，八岁。”</p>
+
+      <p>你沿着走廊往前走。走廊的尽头是一间大厅。大厅里有人。不是一个，是很多个——他们穿着干净的灰色制服，坐在长桌旁，安静地吃着饭。他们看到你的时候，没有惊慌，没有站起来，只是抬起头，看了你一眼，然后继续吃饭。</p>
+
+      <p>大厅正中央的墙上挂着一块巨大的金属牌，牌上刻着一行字：</p>
+
+      <blockquote>
+        <p><strong>“火种-00·欢迎回家·我们已经等了十六年”</strong></p>
+      </blockquote>
+
+      <p>你站在大厅的门口，没有走进去。你不知道该说什么。你不知道该做什么。</p>
+
+      <p>然后你看到一个老人从长桌旁站起来，朝你走过来。他大约六十多岁，头发全白了，走路有点慢，但背挺得很直。他走到你面前，停下来，看着你，看了很久。他的眼睛是灰色的，不是落尘的那种灰，是正常人类的灰。</p>
+
+      <p>他说：“你是从上面下来的。你是从烛台下来的。”</p>
+
+      <p>你没有回答。你只是点了点头。</p>
+
+      <p>他笑了。笑得很难看，像是很久没有笑过的人，肌肉已经忘记了怎么笑。</p>
+
+      <p>他说：“我叫薛明远。我等你们等了十六年。”</p>
+    </div>
+
+    <div class="divider">CH · 03 · END</div>
+  </section>
+
+
+  <section id="scourer">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>噬霜</h2>
+    </div>
+
+    <h3>概述：从霜中走出的人形</h3>
+
+    <p>噬霜是烛台事故最直接、最持久的生物学产物。它们不是人类，不是动物，甚至不是传统意义上的“生命”——如果生命被定义为“由碳基有机物组成、以DNA为遗传物质、通过有氧呼吸获取能量”的话，噬霜不符合上述任何一条标准。</p>
+
+    <p>它们是霜的聚合物在长达十六年持续中子束照射和高温高压环境下，自组织形成的<strong>结构体</strong>。这个过程类似于晶体在过饱和溶液中自发析出，但规模和时间尺度远超任何已知的物理化学现象。</p>
+
+    <p>噬霜最初是从那道缝中“爬”出来的——更准确地说，是霜的结晶在裂缝内壁上不断生长、堆积、最终在重力作用下断裂脱落，落在反应堆大厅的地面上。最初的那些“碎片”是不成形的结晶块，大小从拳头到足球不等，没有运动能力，只是静静地躺在地上。</p>
+
+    <p>但到了第十一年左右——根据火种-07的地表监测数据的追溯分析——那些碎片的“结构复杂度”开始出现跳跃性增长。它们不再是无定形的结晶块，而是开始呈现出<strong>对称性</strong>：左右对称的躯干、两条下肢、两条上肢、以及一个明显呈球形的“头部”——虽然头部没有任何五官。</p>
+
+    <p>火种-07的生物适配实验室在第十四年的数据分析中首次提出了一个假设：霜的聚合物在长期持续的中子束照射下，可能发生了某种<strong>结构上的“进化”</strong>——不是达尔文式的自然选择，而是物理化学式的“能量最低态搜索”。霜的分子链在持续的能量输入下不断重排，最终找到了一个在结构上极其稳定的、而且具有“自我复制”倾向的空间构型。这个构型，碰巧——或者并非碰巧——与人类的身体结构高度相似。</p>
+
+    <p>噬霜是霜对自己形态的一种“实验”。</p>
+
+
+    <h3>外形与结构</h3>
+
+    <p>一只成年噬霜的外观，可以被描述为“一尊由灰白色半透明材料雕刻而成的人形雕像，但比例被刻意扭曲过”。</p>
+
+    <ul class="plain">
+      <li><strong>身高</strong>：平均约二百二十至二百四十厘米。其中下肢占一百二十至一百三十厘米，躯干约五十厘米，上肢异常地长——从肩关节到指尖约一百九十至二百一十厘米，几乎垂到地面。这种比例使它们在站立时的姿态像是一只有着过长前肢的大型猿类。</li>
+      <li><strong>皮肤／表皮</strong>：表面光滑，质地介于陶瓷和冰冻的玻璃之间，呈灰白色。光线穿过表皮时会发生散射，产生一种类似毛玻璃的朦胧效果。在暗红色的日光下，噬霜几乎与霜覆盖的废墟融为一体，直到它们移动时才能被肉眼分辨。</li>
+      <li><strong>头部</strong>：有一个球形的头部，直径约二十至二十五厘米，表面光滑，没有任何开口——没有眼睛、没有鼻子、没有嘴巴、没有耳朵。头部与躯干的连接处没有明显的颈部结构，而是直接以弧形过渡。</li>
+      <li><strong>上肢</strong>：是噬霜最显著的特征。手臂极长，末端为六指的“手”——每根指头长度相近，约二十至二十五厘米，粗细像人类的手指，但没有关节弯曲的结构，指头本身可以整体弯曲，像章鱼的触手被压缩成了手指的形状。指端有细微的突起，推测为触觉传感器。</li>
+      <li><strong>下肢</strong>：双腿粗壮，膝关节和踝关节结构清晰，足部宽大扁平，类似于人类穿着宽底鞋时的轮廓。它们的步伐不快，大约相当于人类慢步走的速度，但步幅巨大（每步约八十至一百厘米），而且步态极其稳定——不会颠簸、不会摇摆，每一步都像尺规量过一样精准。</li>
+      <li><strong>内部结构</strong>：噬霜没有血、没有器官、没有骨骼。它的内部是密集排列的霜聚合物微管网络，类似于多孔陶瓷材料的微观结构。这些微管内部持续流动着含氮的气体——噬霜的“呼吸”实际上是通过表皮和微管表面的气体交换，将氮气从环境中吸入，经过体内的一系列催化反应生成能量，然后将代谢产物（主要是氨和少量甲烷）排出。</li>
+    </ul>
+
+
+    <h3>感知与行为</h3>
+
+    <p>噬霜没有眼睛，没有耳朵，也没有任何形式的传统嗅觉。</p>
+
+    <p>它的感知系统基于<strong>对二氧化碳浓度的梯度检测</strong>。空气中的二氧化碳分子会与噬霜表皮的霜聚合物发生可逆的结合反应，改变表皮的微小电容变化。噬霜通过这些电容变化的分布模式来“感知”周围环境中二氧化碳的来源方向和距离。</p>
+
+    <p>这意味着：一切呼吸氧气的生物——包括人类——都是噬霜的“灯塔”。</p>
+
+    <p>一个安静站立的人，呼出的二氧化碳会在周围形成一个浓度梯度，从口鼻位置向外递减。噬霜可以在五十米外感知到这个梯度，并精确地判断出来源的方向、距离和大致的“尺寸”（根据二氧化碳的扩散模式可以反推呼吸源的体积和呼吸频率）。</p>
+
+    <p>噬霜不追逐“声音”（它们听不到）、不追逐“光线”（它们看不到）、不追逐“气味”（它们的化学感知仅限于二氧化碳及其近亲分子）。但它们会持续地、稳定地、不可阻挡地走向呼吸中的生物。</p>
+
+    <p>它们没有智商——火种-07的行为分析报告明确指出：“噬霜的行为模式完全由刺激-反应回路驱动。不存在任何证据表明它们具有学习、记忆或计划能力。”但它们的行为极其<strong>有效率</strong>。它们不会因干扰而转移目标，不会因障碍而放弃路径——它们会绕过障碍物、翻越矮墙、推开松动的门板，但不会停下。</p>
+
+    <p>如果一只噬霜锁定了你，它会在接下来的数小时甚至数天内持续向你的方向移动。它的移动速度很慢，但它从不休息。它不需要睡觉，不需要进食，不需要停下来“思考”下一步该怎么做。它只是走。一直在走。直到它走到你面前。</p>
+
+    <p>然后它会用那两条长及地面的手臂抓住你。</p>
+
+    <p>噬霜的“攻击”不是捕食——它不消耗有机物，不消化肉类。它抓住人类的目的是<strong>将霜的聚合物直接转移到目标体内</strong>。它的六根手指会在接触人类皮肤时释放高浓度的霜微颗粒，通过皮肤接触快速渗透进入目标的循环系统。这个过程的致死率极高——霜会在十几分钟内到达中枢神经系统，引发急性免疫崩溃，失去意识的时间通常在二十到三十分钟之间。</p>
+
+    <p>被噬霜抓住的人，会在最后几秒钟内感受到一种异常清晰的冷——从指尖开始，沿着手臂向上蔓延，经过肩膀、颈部，最终覆盖整个头部。然后意识消失。</p>
+
+    <p><strong>不要被噬霜抓住。</strong></p>
+
+
+    <h3>生态位与其他关系</h3>
+
+    <p>噬霜与落尘之间存在一种你尚未完全理解的共处关系。</p>
+
+    <p>落尘（霜化但保持意识的人类）可以和噬霜在同一片区域共存，互不攻击。甚至在一些观察记录中，落尘会主动接近噬霜，站在它们旁边，然后两者一起向同一个方向移动。火种-07的研究者推测，落尘可能通过某种方式“利用”噬霜的感知能力来定位呼吸中的生物——噬霜为落尘提供“猎物”的位置信息，而落尘则为噬霜提供“引导”（落尘比噬霜更擅长通过复杂地形）。</p>
+
+    <p>但这种关系是单向的还是合作的，至今没有结论。</p>
+
+    <p>噬霜与“守夜人”火种的关系更加模糊。守夜人小队的行动数据显示，他们在烛台周边的行动伤亡率远低于你们——不是因为他们更强，而是因为他们似乎掌握了某种避免被噬霜发现的方法。有人猜测守夜人携带了某种“二氧化碳吸附装置”，有人猜测他们的装备涂有某种能吸收呼吸气体的涂层。但你没有证据。</p>
+
+    <p>在烛火行动中，你遭遇噬霜的次数将随着深入而增加。第一阶段你只在外围区域看到零星几只，第三阶段你会在反应堆大厅的阴影中看到它们的轮廓，第六阶段——当你进入画布实验室所在的深度时——你会发现噬霜在那些深层的走廊中<strong>成群活动</strong>。</p>
+
+    <p>它们不互相碰撞、不争夺路线、不发出任何声音。灰白色的轮廓在暗处无声地移动，像一场没有音乐的、永不停止的舞蹈。</p>
+
+    <p>而当你站在那里屏住呼吸时，它们会停下来。</p>
+
+    <p>不是因为你没有发出声音——它们听不到声音。它们停下来是因为你屏住了呼吸，二氧化碳的浓度梯度的变化<strong>消失</strong>了。对于噬霜来说，你就像一瞬间从世界上被擦掉了。</p>
+
+    <p>但你不能一直屏住呼吸。</p>
+
+    <p>当你必须吸气的那一瞬间——它们全部转向你。六只、十只、二十只灰白色的头部齐刷刷地朝向你的方向。没有眼睛的注视，但那种“被感知到”的感觉比任何凝视都更加无所遁形。</p>
+
+    <p>你吸气。它们移动。</p>
+
+    <p>你呼气。它们加速。</p>
+
+    <p>你跑。它们跟在后面，不快不慢，从不疲惫。</p>
+
+    <p>这就是烛台深处的生活。</p>
+
+    <div class="divider">CH · 04 · END</div>
+  </section>
+
+
+  <section id="framework">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2>章节框架与隐藏线索</h2>
+    </div>
+
+    <h3>八阶段结构总表</h3>
+
+    <div class="timeline">
+      <div class="item">
+        <span class="t">PHASE 01 · 灯塔</span>
+        <div class="d">烛台外围（隔离墙外）｜约十六个任务｜建立信标网络，绘制地形图，确认烛台结构</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 02 · 胎动</span>
+        <div class="d">隔离墙内侧（缓冲区）｜约十六个任务｜渗透隔离墙，侦察附属建筑，建立临时驻地</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 03 · 霜径</span>
+        <div class="d">反应堆大厅外廊（B1外环）｜约十六个任务｜进入主厂房外廊，定位防爆门，首次接触大厅结构</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 04 · 胎动</span>
+        <div class="d">反应堆大厅内层（B1内环）｜约十六个任务｜进入大厅内层，测绘穹顶裂缝，建立滤膜补给点</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 05 · 黑曜石</span>
+        <div class="d">画布实验室前厅（B2外）｜约十六个任务｜打开防爆门第一道锁，进入前厅，接触画布日志</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 06 · 黑曜石</span>
+        <div class="d">画布实验室主厅（B2内）｜约十六个任务｜打开防爆门第二道锁，进入主厅，接触聚焦装置</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 07 · 织网</span>
+        <div class="d">裂隙前庭（B3入口）｜约十六个任务｜寻找未被霜覆盖的石头，破解回响协议，进入裂隙前庭</div>
+      </div>
+      <div class="item">
+        <span class="t">PHASE 08 · 织网</span>
+        <div class="d">裂隙内部（B3／火种-00）｜约十六个任务｜沿裂隙下行，接触火种-00，完成回响协议</div>
+      </div>
+    </div>
+
+    <p>八个阶段合计约<strong>一百二十八个标准任务</strong>，另有<strong>十四个隐藏触发任务</strong>散布其间。相比最初的四个阶段、六十个任务，任务数量翻了一倍。这不是游戏设计上的膨胀，而是叙事上的必然——因为每一个阶段都要回答一个问题，而每一个问题都会引出两个新的问题。</p>
+
+
+    <h3>隐藏触发任务</h3>
+
+    <p>分布在八个阶段中，触发条件为玩家在标准任务之外的额外行动。</p>
+
+    <ul class="plain">
+      <li><strong>薛工的照片</strong>——在反应堆大厅东侧楼梯间捡到薛萤的照片后，第二次进入同一位置时会在骸骨口袋里发现一张地图碎片，标注着火种-00的备用入口。</li>
+      <li><strong>蓝色的光</strong>——在画布实验室停留超过十五分钟且不触发战斗，聚焦装置控制面板会出现一段隐藏录像，播放薛明远在事故前夜的最后一次独白。</li>
+      <li><strong>“关钟”的注解</strong>——在带回黑色方块后，不立即交到回收区，而是带回到火种-07的私人休息室，方块表面会在夜间显示第二组坐标（通往火种-00的主入口）。</li>
+      <li><strong>六个标准任务</strong>——黑色方块浮现“六次任务后带石头回来”的提示后，如果精确计数并完成六次标准出勤，第七次任务简报的备注栏会出现一行手写体：“今晚月色很好”——这是进入裂隙内部的安全口令。</li>
+      <li><strong>无名指</strong>——在烛台防波堤外围的海岸线上，有一块礁石形状异常。如果在特定时间（火种时钟显示凌晨2:41——事故发生的时刻）靠近，会找到一具被海水冲刷得几乎看不出原样的残骸，残骸的左手无名指上有一枚戒指，内侧刻着“薛·萤·永远”。</li>
+      <li><strong>火种-00的频道</strong>——在气象站地下室窃取的守夜人通信记录中，反复出现一个频率值。如果你在出勤时把自己的通信器调到该频率，会在背景噪音中听到重复的、极微弱的摩斯码，译出内容是：“CANDLE-00-LIVE”。</li>
+      <li><strong>回响协议的代价</strong>——当你最终站在裂隙入口前、准备迈出最后一步时，你的探测器屏幕上会最后一次显示数据。但那组数据不是霜浓度——是你自己的滤膜剩余时间。数字显示为：<strong>00:00:00</strong>。然后屏幕切换，显示一行字：“你的滤膜已经在三分钟前失效。你已经选择了相信。欢迎回到地面。”</li>
+      <li><strong>林晚的工牌</strong>——在画布实验室前厅的照片墙前，如果你的小队里有人佩戴着“CB-047”权限卡，照片中那个实习生的脸会短暂地变成一张模糊的、正在微笑的脸。持续三秒，然后恢复原样。</li>
+      <li><strong>补给点的回信</strong>——在第四阶段建立的滤膜补给点箱子里留下手写纸条后，连续三次出勤都在同一位置留下新问题，第四次出勤时箱子里会出现一封完整的信，落款是“守夜人·第三通信员”。</li>
+      <li><strong>穹顶裂缝的第七次测量</strong>——如果你在不同的七次出勤中分别用激光测距仪测量穹顶裂缝的弧长，第七次的数据会比第一次长出三点七厘米。把这七组数据带回火种，分析组会给你一份未署名的手写报告，标题是：“它在生长，不是物理意义上的生长”。</li>
+      <li><strong>儿童画的背面</strong>——裂隙内部走廊墙上挂着薛萤的儿童画。如果你把其中一幅画取下来，画的背面写着一行铅笔字：“爸爸说，画里的太阳是假的。真的太阳在下面。下面也有太阳。”</li>
+      <li><strong>守夜人的第三通信员</strong>——在气象站地下室找到守夜人的通信记录后，如果你的通信器调到“CANDLE-00-LIVE”频率并持续监听超过二十分钟，会听到一段完整的、没有被压缩的语音。语音的内容是：“如果你听到这段录音，说明你已经比火种-07的任何人都更接近真相了。我叫林晚。我是画布项目的实习生。我也是守夜人的第三通信员。我在下面等你们。”</li>
+      <li><strong>薛明远的第二次签名</strong>——在第八阶段进入火种-00大厅后，如果你在大厅的金属牌后面找到一块被遮挡的墙面，墙面上有一行用指甲刻的字，字迹和薛明远日志里的签名一模一样：“我选择相信。但我不知道我信的是对是错。如果你们看到这行字，说明我错了。”</li>
+      <li><strong>钟声</strong>——在第八阶段结束、准备离开火种-00之前，如果你在走廊里停留超过三十分钟不动，会听到远处传来一声很轻的、像钟被敲响的声音。声音持续约十一秒，然后停止。火种-00的居民会说：“那是闸门的声音。它今天响了。它已经十六年没有响过了。”</li>
+    </ul>
+
+    <div class="divider">CH · 05 · END</div>
+  </section>
+
+
+  <section id="new">
+    <div class="sec-head">
+      <span class="num">06</span>
+      <h2>新增叙事</h2>
+    </div>
+
+    <div class="new-frag">
+      <h3>落尘的第一次正面遭遇</h3>
+
+      <p>在第三次出勤结束、返回火种东侧气密闸门的路上，你第一次近距离看见了一个落尘。</p>
+
+      <p>他站在防波堤的混凝土残块上，背对着你，面向海面。灰白色的枝状突起从他的后颈一直延伸到肩胛，像一件长在皮肤上的珊瑚外衣。他没有回头，但你确定他知道你在那里——他的头微微偏了一个角度，像是用耳后的某处皮肤在“听”你的呼吸节奏。</p>
+
+      <p>你举起了枪。你的手指放在扳机护圈上，但没有扣下去。</p>
+
+      <p>他抬起一只手——动作很慢，像是在确认自己的手臂还能不能动——然后向海面的方向指了指。你顺着他的手指看过去：防波堤外的浅水区里，有一片灰蓝色的植物正在夜间发光，那种冷光在海面上投下一道极淡的、几乎看不见的路径。</p>
+
+      <p>他收回手，从混凝土残块上跳下去，落在沙滩上，没有发出声音。他走了几步，停下来，又回头看了你一眼——你依然看不到他的脸，但你能感觉到那个“看”的动作——然后他弯下腰，从沙里捡起什么东西，放在一块干净的礁石上，走了。</p>
+
+      <p>你等了很久才走过去。礁石上放着的是一枚旧式火种居民身份牌，金属边缘被海水腐蚀得坑坑洼洼，但正面刻着的编号还能辨认：S086-T03-G11-00417。你知道这个编号。你在出勤前的阵亡通报里见过它。它属于三营十一小队的一名侦察手，三个月前被判定“在地表失踪”。</p>
+
+      <p>身份牌旁边还有一张被压平的塑料包装纸，背面用某种尖锐的东西划了几个字，字迹歪斜，像是很久没有写过字的人留下的：</p>
+
+      <blockquote>
+        <p>“他还在走。别追。”</p>
+      </blockquote>
+
+      <p>你不知道“他”是谁。你也不知道这个落尘为什么要给你看这个。但你把身份牌放进了密封袋，把包装纸也放了进去。</p>
+
+      <p>回到火种后，你在归档系统里查了S086-T03-G11-00417的失踪报告。报告的最后一栏写着：“最后一次信号定位：烛台隔离墙东北方向约八百米。地形凹陷区。判定为遭遇噬霜。”</p>
+
+      <p>你想起你安装第六座信标时看到的那个凹陷。你想起那撮含有钛合金碎屑的土样。</p>
+
+      <p>你把身份牌和土样放在同一层密封袋里，没有再打开过。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>火种-00呼叫者的第一次失态</h3>
+
+      <p>在你拔出黑色方块后的第三次出勤中，那个声音又出现了。但这一次，它不是在说话——它在<strong>等</strong>。</p>
+
+      <p>你听到了呼吸声。很轻，很稳，但确实是呼吸。持续了大约四十秒。然后那个声音说：</p>
+
+      <div class="voice">你还在吗？</div>
+
+      <p>你没有回答。你不知道怎么回答。你的通信器只有接收功能，没有发射功能——至少你的任务手册上是这么写的。</p>
+
+      <div class="voice">你不用回答。我知道你在。你身上有那块石头的味道——不是霜的味道，是石头本身的味道。铅板下面藏了十六年的那种味道。</div>
+
+      <p>停顿。</p>
+
+      <div class="voice">我认识那个味道。是我放进去的。</div>
+
+      <p>然后，那个一直稳定、不慌乱、不惊喜、不恐惧的声音，出现了一个极细微的变化——如果它不是那么轻、那么稳的话，你可能会以为那是错觉。它的语速慢了半拍。它的尾音往下沉了一点点。</p>
+
+      <div class="voice">她……她还在吗？</div>
+
+      <p>你没有回答。你无法回答。</p>
+
+      <div class="voice">算了。你不用回答。你下次来的时候——如果你还来——带一块石头。拳头那么大。别带霜。就带石头。</div>
+
+      <p>信号断了。</p>
+
+      <p>你站在反应堆大厅的阴影里，听着自己的呼吸声。你头盔显示器右上角的红色数字还在跳。你想起薛明远日志里那句话：“如果第四十七次出了问题——告诉别人，不是我的错。”</p>
+
+      <p>你第一次开始怀疑：那道缝的另一侧，等的不一定是“你们”。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>调度员的蓝色小房子</h3>
+
+      <p>第五次进入烛台主厂区的那天，你的任务简报备注栏里有一行你之前没见过的手写字：</p>
+
+      <blockquote>
+        <p>“今天不要走东侧通道。如果你在目标区域看到一座蓝色的小房子，不要靠近。不要看它的窗户。不要数它的门。”</p>
+      </blockquote>
+
+      <p>你从来没有在烛台周边见过什么蓝色的小房子。烛台的建筑只有三种颜色：混凝土的灰、霜的白、以及锈蚀金属的暗红。你把这句话记在了自己的笔记本上，然后照常走了东侧通道——任务简报的备注栏从来没有强制约束力，它只是“建议”。</p>
+
+      <p>你没有看到蓝色的小房子。</p>
+
+      <p>但你在东侧通道的尽头，看到了一扇被霜覆盖的门。门的形状很奇怪——它的门框不是标准的矩形，而是略微向一侧倾斜的平行四边形，像是这栋建筑在建造时就已经算好了某种偏差。门上的字牌被霜盖住了，你用手套擦了擦，露出三个字：</p>
+
+      <blockquote>
+        <p>“观测站”</p>
+      </blockquote>
+
+      <p>你推开门。门内是一个不到四平方米的小房间，墙壁上贴满了已经褪色的图表和手写便签。房间正中央有一把椅子，椅子上坐着一具骸骨。骸骨的姿势很端正，双手放在膝盖上，头微微低着，像是在打盹。</p>
+
+      <p>你走近了一步。骸骨的颈后有一片金属薄片——是滤膜，已经锈成了暗褐色。它的左手边放着一本翻开的笔记本，最后一页写着一行字：</p>
+
+      <blockquote>
+        <p>“我看到那座蓝色的小房子了。它在动。它在数我的呼吸。不要来观测站。”</p>
+      </blockquote>
+
+      <p>你合上了笔记本，退出了房间。你关上门的时候，注意到门框内侧还有一行更小的字，是用指甲刻的：</p>
+
+      <blockquote>
+        <p>“如果你看到这行字，说明你也没有听调度员的话。你不是第一个。也不会是最后一个。”</p>
+      </blockquote>
+
+      <p>你回到火种后，去查了那间观测站的编号。系统里没有这个房间。烛台的建筑图纸上，东侧通道的尽头是一面实心混凝土墙。</p>
+
+      <p>你没有再走过东侧通道。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>守夜人的频道</h3>
+
+      <p>你在气象站地下室窃取的那批守夜人通信记录里，有一段被反复标注的异常信号。它出现在一个不属于任何已知火种频段的频率上，持续了大约十一秒，然后消失。信号的内容是一段被压缩到几乎无法辨认的语音，你把音量调到最大，反复听了十几遍，才勉强分辨出几个词：</p>
+
+      <div class="voice">……不是敌人……钟……还在敲……</div>
+
+      <p>你把这几个词记在笔记本上。你不知道“钟”指的是什么——但你想起火种里那些患有“钟声缺失症”的居民，想起他们说“像很远的地方有一座钟在敲，但敲到一半就停了”。</p>
+
+      <p>你开始怀疑：那座钟从来没有停过。只是火种里的人听不到了。</p>
+
+      <p>而守夜人——那些被火种-07官方定义为“敌对火种派出的侦察力量”的人——他们听到了。他们一直在听。他们听到的东西让他们在通信里说出了“我们不是敌人”这句话。</p>
+
+      <p>你把这段记录单独存进了一个密封袋，没有交给任何人。你也不知道自己为什么要留着它。你只是觉得，如果有一天你需要向某个人证明“那座钟还在敲”，这段十一秒的录音会是唯一的证据。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>补给点的回信</h3>
+
+      <p>你在第四阶段建立的滤膜补给点箱子里留下第一张纸条之后，连续两次出勤都没有收到回复。你以为对方不会再写了。第三次出勤时，你打开箱子，纸条还在——你写的那张，和守夜人写的那张，都还在。但两张纸条的中间，多了一张新的。</p>
+
+      <p>新的纸条上写着：</p>
+
+      <blockquote>
+        <p>“你问我是谁。我告诉你了。你没有问第二个问题。这很好。大多数人在知道我是守夜人之后，会问‘你们为什么要和火种作对’。我不喜欢回答那个问题。因为答案太长了，而且你们不会信。”</p>
+      </blockquote>
+
+      <p>你在纸条背面写了第二个问题：“你们在找什么？”</p>
+
+      <p>下次出勤，你打开箱子。纸条上多了一行字：</p>
+
+      <blockquote>
+        <p>“我们在找钟。那座你们听不到的钟。它在地下三层。它已经响了十六年。你们的人把它当成背景噪音过滤掉了。我们把它录下来了。你想听吗？”</p>
+      </blockquote>
+
+      <p>你写：“想。”</p>
+
+      <p>下次出勤，箱子里多了一个东西——一个很小的、用铅皮包着的U盘。U盘上贴着一张标签，标签上写着：“录了十一秒。别在火种里放。找一个没有人的地方。”</p>
+
+      <p>你把U盘带回了火种。你没有在自己的休息室里放。你等到一次独自出勤的机会，在烛台外围的一处废墟里，用你随身携带的旧式播放器放了那段录音。</p>
+
+      <p>录音里是一声钟响。很低，很沉，像是从很远的地方传来，又像是从地底下传来。钟声持续了大约十一秒，然后停止。停止之后，录音里有一段很轻的、几乎听不见的呼吸声。呼吸声持续了大约三秒，然后录音结束。</p>
+
+      <p>你听了三遍。第三遍的时候，你注意到了一件事：呼吸声的节奏，和你的呼吸节奏一模一样。</p>
+
+      <p>你把U盘收好，没有交给任何人。你也不知道自己为什么要留着它。你只是觉得，如果有一天你需要向某个人证明“那座钟还在敲”，这段十一秒的录音会是唯一的证据。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>林晚的工牌</h3>
+
+      <p>你在第六阶段打开画布实验室主厅的时候，用了一张权限卡。那张卡属于照片里那个实习生，工牌上的名字是“林晚”，编号是“CB-047”。</p>
+
+      <p>你用这张卡刷开第二道电子锁的时候，卡片在读取器里停留了大约三秒。三秒之后，读取器的屏幕上跳出了一行字：</p>
+
+      <blockquote>
+        <p>“CB-047·林晚·维护模式·仅限一次·欢迎回来。”</p>
+      </blockquote>
+
+      <p>你愣了一下。“欢迎回来”这四个字，不应该出现在一个十六年没有人使用的权限卡上。</p>
+
+      <p>你没有多想。门开了，你走了进去。</p>
+
+      <p>但你后来回想起来，那三秒里还有一件事你没有注意到：读取器的屏幕上，除了那行字之外，右下角还有一个很小的图标——一个圆，中间一条竖线，竖线顶端一个点。你在第二阶段见过这个符号。它是守夜人的标记。</p>
+
+      <p>你把这件事记在了自己的密封袋里。你没有告诉任何人。你也不知道自己为什么要瞒着。你只是觉得，如果林晚是守夜人，那守夜人和画布项目之间的关系，可能比火种-07官方档案里写的要复杂得多。</p>
+
+      <p>你后来在画布实验室前厅的照片墙前，又看到了林晚。她站在薛明远的右手边，穿着实习生的蓝色工牌，笑得很开心。你盯着她的脸看了很久。她的脸没有变。但你觉得她的眼睛在看你。不是照片里的那种看，是活的、正在看着你的那种看。</p>
+
+      <p>你移开了视线。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>穹顶裂缝的第七次测量</h3>
+
+      <p>你在不同的七次出勤中，分别用激光测距仪测量了穹顶裂缝的弧长。七组数据你都记在了自己的笔记本上，带回了火种。</p>
+
+      <p>第一组：9.70米。</p>
+      <p>第二组：9.71米。</p>
+      <p>第三组：9.72米。</p>
+      <p>第四组：9.73米。</p>
+      <p>第五组：9.74米。</p>
+      <p>第六组：9.75米。</p>
+      <p>第七组：9.77米。</p>
+
+      <p>第七组数据比第一组长了三点七厘米。你把七组数据交给了火种-07的分析组，分析组沉默了两天，然后给了你一份未署名的手写报告。报告的标题是：“它在生长，不是物理意义上的生长”。</p>
+
+      <p>报告正文很短：</p>
+
+      <blockquote>
+        <p>“穹顶裂缝的弧长在十六年间持续增长，平均年增长率约为零点二三厘米。增长不是线性的——它在最近三个月内加速了。加速的时间点，与你的小队第一次进入画布实验室的时间点吻合。我们不知道这意味着什么。但有一件事是确定的：那道缝不是被动地等待被打开。它在主动地变大。它在等什么东西进来。”</p>
+      </blockquote>
+
+      <p>报告的落款没有名字，只有一串编号：O-00001。</p>
+
+      <p>你把报告折好，放进了密封袋。你开始怀疑：O-00001不是火种-07的人。O-00001是火种-00的人。O-00001一直在看着你。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>儿童画的背面</h3>
+
+      <p>你在第八阶段沿着裂隙内部的走廊往下走的时候，看到了墙上挂着的儿童画。画的是太阳、房子、小鸟。画的下方用铅笔写着名字：“薛萤，八岁。”</p>
+
+      <p>你把其中一幅画取了下来。画的背面写着一行铅笔字，字迹是儿童的那种歪歪扭扭的字，但写得很认真：</p>
+
+      <blockquote>
+        <p>“爸爸说，画里的太阳是假的。真的太阳在下面。下面也有太阳。”</p>
+      </blockquote>
+
+      <p>你把画挂回原位。你继续往下走。你走到大厅门口的时候，看到了那个老人。他说他叫薛明远。他说他等了你们十六年。</p>
+
+      <p>你看着他。他的头发全白了，脸上有很多皱纹，但眼睛还是亮的。你想问他很多问题：那道缝是不是你烧穿的？那张备注是不是你写的？薛萤在哪里？火种-00是什么？你为什么在这里？</p>
+
+      <p>但你什么都没问。你只是看着他。他也看着你。你们就这样站了很久。</p>
+
+      <p>然后他说：“你取下了那幅画。我看到了。你看到了背面的字。”</p>
+
+      <p>你点了点头。</p>
+
+      <p>他说：“那幅画是薛萤八岁的时候画的。她画完之后问我，‘爸爸，下面也有太阳吗？’我说有。她就把这句话写在了背面。她那时候还不知道下面有什么。她只是觉得，如果下面也有太阳，那她就可以跟我一起下去了。”</p>
+
+      <p>他停了一下。</p>
+
+      <p>“她后来真的下去了。在缝出现之前。她下去了，就再也没有上来。”</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>守夜人的第三通信员</h3>
+
+      <p>你在气象站地下室找到守夜人的通信记录之后，把通信器调到了“CANDLE-00-LIVE”频率，持续监听了超过二十分钟。</p>
+
+      <p>第二十一分钟的时候，背景噪音里突然出现了一段完整的、没有被压缩的语音。语音是一个女人的声音，很年轻，语速不快，咬字很清楚：</p>
+
+      <div class="voice">如果你听到这段录音，说明你已经比火种-07的任何人都更接近真相了。我叫林晚。我是画布项目的实习生。我也是守夜人的第三通信员。我在下面等你们。</div>
+
+      <p>语音停了大约三秒。然后那个声音继续说：</p>
+
+      <div class="voice">你们可能想知道，为什么一个画布项目的实习生会成为守夜人。答案很简单：因为我在缝出现之前，就已经在下面了。薛工让我下去看看。他说下面有东西。他说他相信下面的东西不会伤害我。他是对的。下面的东西没有伤害我。它们只是看着我。看了很久。然后它们让开了路。</div>
+
+      <p>语音又停了。这一次停得更久。</p>
+
+      <div class="voice">我在下面待了十六年。我学会了怎么和它们相处。我也学会了怎么和你们相处——你们火种-07的人，每隔几年就会派一支小队下来，每次都会死几个人，每次都会带回去一些东西。你们以为你们在探索。你们不知道你们在打扰。但我不怪你们。你们只是不知道。</div>
+
+      <p>语音的最后一段很短：</p>
+
+      <div class="voice">如果你们真的想知道真相，就下来。不要带枪。不要带清除器。带一块石头。拳头那么大。别带霜。薛工在等你们。</div>
+
+      <p>录音结束。</p>
+
+      <p>你把这段录音存了三份。一份留在自己的密封袋里，一份藏在了补给点的箱子底部，一份带回了火种，交给了你唯一信任的那个人。</p>
+
+      <p>你没有告诉那个人录音里提到了林晚。你只是说：“这是我偶然截获的。你听听。”</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>薛明远的第二次签名</h3>
+
+      <p>你在第八阶段进入火种-00大厅之后，在大厅的金属牌后面找到了一块被遮挡的墙面。墙面上有一行用指甲刻的字，字迹和薛明远日志里的签名一模一样：</p>
+
+      <blockquote>
+        <p>“我选择相信。但我不知道我信的是对是错。如果你们看到这行字，说明我错了。”</p>
+      </blockquote>
+
+      <p>你把这行字抄在了笔记本上。你没有问薛明远这行字是什么意思。你只是把它记了下来。</p>
+
+      <p>后来你在火种-00的档案室里，找到了薛明远十六年前写的一份手稿。手稿的标题是“裂缝笔记”，封面署名“火种-00首席科学家”。手稿的最后一页写着：</p>
+
+      <blockquote>
+        <p>“如果有一天有人从上面下来，告诉他们：那道缝不是事故。那道缝是我烧穿的。我用画布项目的聚焦装置，用了十六年，一点一点地把穹顶烧穿。我不是在破坏。我是在开路。因为下面的东西告诉我，它们需要一条路。它们需要有人下来。它们需要有人相信它们。”</p>
+      </blockquote>
+
+      <p>手稿的下一页被撕掉了。撕痕很新。</p>
+
+      <p>你合上手稿，放回了档案室。你走出档案室的时候，看到了薛明远。他站在走廊的尽头，看着你。他没有说话。他只是看着你。</p>
+
+      <p>你也没有说话。你从他身边走过。你走到走廊的尽头，停下来，回头看了他一眼。</p>
+
+      <p>他还在看着你。</p>
+
+      <p>你转过身，继续往前走。</p>
+    </div>
+
+    <div class="new-frag">
+      <h3>钟声</h3>
+
+      <p>你在第八阶段结束、准备离开火种-00之前，在走廊里停留了超过三十分钟不动。</p>
+
+      <p>第三十一分钟的时候，你听到远处传来一声很轻的、像钟被敲响的声音。声音持续了约十一秒，然后停止。</p>
+
+      <p>你问火种-00的居民：“那是什么声音？”</p>
+
+      <p>居民说：“那是闸门的声音。它今天响了。它已经十六年没有响过了。”</p>
+
+      <p>你问：“闸门在哪里？”</p>
+
+      <p>居民说：“在你们下来的那个洞口。闸门是十六年前关上的。关上的时候，薛工说，‘如果有人从上面下来，闸门就会响。’今天它响了。说明有人从上面下来了。说明你来了。”</p>
+
+      <p>你沉默了。</p>
+
+      <p>你想起火种-07里那些患有“钟声缺失症”的居民。他们听到的钟声，和你在火种-00听到的钟声，是同一个声音。只是火种-07的人听不到，火种-00的人听得到。</p>
+
+      <p>你想起守夜人的通信记录里那句话：“我们不是敌人。钟还在敲。”</p>
+
+      <p>你现在知道了：钟一直在敲。只是火种-07的人把耳朵堵上了。火种-00的人一直在听。守夜人一直在听。而你——你刚刚听到了。</p>
+
+      <p>你转身，往洞口的方向走。你要回去。你要告诉火种-07的人：钟还在敲。缝的另一侧有人在等。他们不是敌人。他们等了十六年。</p>
+
+      <p>但你走到洞口的时候，停住了。</p>
+
+      <p>你头盔显示器右上角的红色数字还在跳。你的滤膜剩余时间显示为：<strong>00:00:00</strong>。</p>
+
+      <p>你已经没有时间了。</p>
+
+      <p>你站在洞口，往下看。洞口的深处有光。温暖的黄色光。像一盏灯。</p>
+
+      <p>你想起薛明远说的那句话：“她后来真的下去了。在缝出现之前。她下去了，就再也没有上来。”</p>
+
+      <p>你想起那幅儿童画背面的字：“爸爸说，画里的太阳是假的。真的太阳在下面。下面也有太阳。”</p>
+
+      <p>你想起你自己。你是谁？你为什么在这里？你为什么被选中？你为什么被安排到第七小队、工程手岗位？你为什么“应该离烛台更近一点”？</p>
+
+      <p>你不知道答案。但你知道了另一件事：你已经没有退路了。</p>
+
+      <p>你往下走。</p>
+    </div>
+
+    <div class="divider">CH · 06 · END</div>
+  </section>
+
+
+  <section id="finale">
+    <div class="sec-head">
+      <span class="num">07</span>
+      <h2>终章</h2>
+    </div>
+
+    <p class="lead">你已经抵达了烛台的底部。你听到了另一个人的声音。你看到了那道缝的另一侧透出的黄色灯光。你的滤膜已经归零，但你仍然站在这里。</p>
+
+    <p><strong>你面前只有两条路：</strong></p>
+
+    <p><strong>走下去</strong>——进入火种-00，见那些被中子束照射了十六年的人，听他们的故事，然后用你的方式选择“关钟”或“开门”。</p>
+
+    <p><strong>站住不动</strong>——转身，回到反应堆大厅，回到地表，回到火种-07，告诉所有人你看到的、听到的、感受到的一切。然后等待其他人做出选择。</p>
+
+    <p>两条路都不会让你回到“原来的世界”——因为那个世界已经在贰〇肆捌年十月十七日的那道缝里结束了。</p>
+
+    <p>你现在活着的每一天，都是在那个世界之后的日子。</p>
+
+    <p class="tagline">你是火种。<br>你是起源者。<br>你是烛火。</p>
+
+    <p style="text-align:center; color:var(--amber); letter-spacing:0.22em; font-size:18px;">你已经在路上了。</p>
+
+    <div class="end">烛火往事 · 终</div>
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var bar = document.getElementById('scrollProgress');
+    if (!bar) return;
+    function update() {
+      var h = document.documentElement;
+      var scrolled = h.scrollTop || document.body.scrollTop;
+      var total = h.scrollHeight - h.clientHeight;
+      var pct = total > 0 ? (scrolled / total) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+</body>
+</html>
